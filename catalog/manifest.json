@@ -1,44 +1,44 @@
 {
   "schema_version": "2026.8-compact-v1",
-  "generated_at": "2026-12-01",
-  "total_dossiers": 125847,
+  "generated_at": "2026-12-02",
+  "total_dossiers": 126214,
   "granted_count": 59730,
-  "published_count": 64538,
+  "published_count": 64905,
   "pending_count": 1577,
-  "public_domain_count": 9439,
+  "public_domain_count": 9446,
   "verified_pdf_count": 45655,
   "binary_pdf_storage_mb": 0.0,
   "shard_count": 6,
   "shards": [
     {
       "file": "shard_0.json",
-      "count": 20975,
-      "bytes": 10042573
+      "count": 21036,
+      "bytes": 10076754
     },
     {
       "file": "shard_1.json",
-      "count": 20975,
-      "bytes": 16764178
+      "count": 21036,
+      "bytes": 16840458
     },
     {
       "file": "shard_2.json",
-      "count": 20975,
-      "bytes": 15657882
+      "count": 21036,
+      "bytes": 15593000
     },
     {
       "file": "shard_3.json",
-      "count": 20975,
-      "bytes": 5598581
+      "count": 21036,
+      "bytes": 5620169
     },
     {
       "file": "shard_4.json",
-      "count": 20975,
-      "bytes": 8271773
+      "count": 21036,
+      "bytes": 8250630
     },
     {
       "file": "shard_5.json",
-      "count": 20972,
-      "bytes": 15563954
+      "count": 21034,
+      "bytes": 15613135
     }
   ]
 }
