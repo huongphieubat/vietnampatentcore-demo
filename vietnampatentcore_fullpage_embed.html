@@ -3581,6 +3581,654 @@ button.exploit-pill:hover {
   }
 }
 
+/* ==========================================================================
+   M05A: TECH TRANSFER BRIEF (PHIẾU GIỚI THIỆU CÔNG NGHỆ 4 KHỐI) & COOP MODAL
+   Royal Cobalt Blue (#1d4ed8) & Deep Navy (#0b1f3b) + Warm Amber (#d97706)
+   ========================================================================== */
+
+.transfer-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(11, 31, 59, 0.04);
+}
+
+.transfer-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 220px;
+}
+
+.transfer-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+.transfer-search-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.transfer-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.transfer-filter-select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  flex: 0 1 auto;
+  min-width: 190px;
+}
+
+.transfer-filter-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: var(--brand-soft);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* Tech Transfer Brief Sheet */
+.tech-brief-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: 0 8px 24px rgba(11, 31, 59, 0.06);
+}
+
+.tech-brief-sheet.is-drawer-mode {
+  border-top-width: 3px;
+  padding: 18px;
+  box-shadow: none;
+}
+
+.tech-brief-header {
+  background: linear-gradient(135deg, rgba(11, 31, 59, 0.04) 0%, rgba(29, 78, 216, 0.07) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.tech-brief-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tech-brief-doc-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-soft-strong);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.tech-brief-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--ink-1);
+}
+
+.tech-brief-sheet.is-drawer-mode .tech-brief-title {
+  font-size: 17.5px;
+}
+
+.tech-brief-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+
+.tech-brief-meta strong {
+  color: var(--ink-1);
+}
+
+/* Lifecycle Pills (4 states) */
+.lifecycle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  line-height: 1.25;
+}
+
+.lifecycle-pill.lc-emerging {
+  background: rgba(29, 78, 216, 0.12);
+  color: #1e40af;
+  border-color: rgba(29, 78, 216, 0.3);
+}
+
+.lifecycle-pill.lc-growth {
+  background: rgba(2, 132, 199, 0.12);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+.lifecycle-pill.lc-mature {
+  background: rgba(217, 119, 6, 0.13);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+.lifecycle-pill.lc-fto {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+/* Action Bar inside Tech Brief Header */
+.tech-brief-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-default);
+}
+
+.coop-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 37px;
+  padding: 0 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #1e40af;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+  transition: background 140ms var(--ease-out), transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+.coop-btn-primary:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
+}
+
+.tech-brief-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 37px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out);
+}
+
+.tech-brief-btn-outline:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* 4-Block Narrative Grid */
+.brief-blocks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.brief-block {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.brief-block.is-amber {
+  border-left-color: var(--bronze);
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.05) 0%, var(--bg-subtle) 65%);
+}
+
+.brief-block-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brief-block-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--navy-deep);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brief-block.is-amber .brief-block-num {
+  background: var(--bronze);
+}
+
+.brief-block-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.brief-block-subtitle {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+.brief-block-body {
+  font-size: 14px;
+  line-height: 1.66;
+  color: var(--ink-2);
+}
+
+.brief-block-body p {
+  margin: 0 0 8px;
+}
+
+.brief-block-body p:last-child {
+  margin-bottom: 0;
+}
+
+.brief-novelty-callout {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-1);
+}
+
+.brief-novelty-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-ink);
+  margin-bottom: 4px;
+}
+
+/* Block 3: Market Potential 3-Card Grid */
+.market-tri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.tech-brief-sheet.is-drawer-mode .market-tri-grid {
+  grid-template-columns: 1fr;
+}
+
+.market-mini-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.market-mini-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-ink);
+}
+
+.market-mini-val {
+  font-size: 13px;
+  line-height: 1.52;
+  color: var(--ink-1);
+  font-weight: 500;
+}
+
+.market-mini-sub {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.ipc-density-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  width: fit-content;
+}
+
+/* Block 4: Cooperation Callout Box */
+.coop-callout-box {
+  background: var(--bg-surface);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coop-owner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coop-models-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.coop-model-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border: 1px solid var(--brand-soft-strong);
+}
+
+/* Cooperation Letter Modal Form & Preview */
+.coop-letter-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.coop-field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 5px;
+}
+
+.coop-text-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+}
+
+.coop-text-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.coop-letter-preview {
+  width: 100%;
+  min-height: 290px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.coop-letter-preview:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--bg-surface);
+}
+
+/* Dark Mode Refinements for Tech Transfer Brief */
+[data-theme="dark"] .tech-brief-header {
+  background: linear-gradient(135deg, rgba(15, 37, 71, 0.85) 0%, rgba(30, 58, 138, 0.36) 100%);
+  border-color: var(--border-default);
+}
+
+[data-theme="dark"] .lifecycle-pill.lc-emerging {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+[data-theme="dark"] .lifecycle-pill.lc-growth {
+  background: rgba(14, 165, 233, 0.22);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+[data-theme="dark"] .lifecycle-pill.lc-mature {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+[data-theme="dark"] .lifecycle-pill.lc-fto {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+[data-theme="dark"] .coop-callout-box {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+[data-theme="dark"] .brief-block-num {
+  background: #1d4ed8;
+}
+
+/* Dedicated Print Host (hidden on screen, crisp 1-page A4 on print) */
+.tech-brief-print-host {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .market-tri-grid {
+    grid-template-columns: 1fr;
+  }
+  .coop-letter-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+  }
+
+  header,
+  nav,
+  main,
+  section,
+  footer,
+  .site-header,
+  .site-footer,
+  .drawer-backdrop,
+  .lens-modal-backdrop,
+  .noip-pdf-modal,
+  .portal-feedback-toast,
+  .tech-brief-actions,
+  .no-print {
+    display: none !important;
+  }
+
+  #techBriefPrintHost {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  #techBriefPrintHost .tech-brief-sheet {
+    border: 1px solid #1e3a8a !important;
+    border-top: 4px solid #1e3a8a !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 14px 16px !important;
+    gap: 10px !important;
+    background: #ffffff !important;
+  }
+
+  #techBriefPrintHost .tech-brief-header {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px 12px !important;
+  }
+
+  #techBriefPrintHost .tech-brief-title {
+    font-size: 14pt !important;
+    color: #0f172a !important;
+  }
+
+  #techBriefPrintHost .brief-blocks-grid {
+    gap: 8px !important;
+  }
+
+  #techBriefPrintHost .brief-block {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 3px solid #1e3a8a !important;
+    padding: 9px 11px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #techBriefPrintHost .market-tri-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #techBriefPrintHost .market-mini-card,
+  #techBriefPrintHost .coop-callout-box,
+  #techBriefPrintHost .brief-novelty-callout {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 7px 9px !important;
+  }
+
+  #techBriefPrintHost .brief-block-num {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #techBriefPrintHost .tech-brief-actions,
+  #techBriefPrintHost button {
+    display: none !important;
+  }
+
+  .print-a4-footer {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #475569;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -3979,24 +4627,45 @@ button.exploit-pill:hover {
   <!-- ===================================================================== -->
   <section id="userView-transfer" class="container section-page hidden">
     <div class="section-header">
-      <h2>Kết nối Chuyển giao Công nghệ &amp; Thực trạng Khai thác Văn bằng</h2>
+      <h2>Hồ sơ Giới thiệu Công nghệ cho Doanh nghiệp &amp; Chuyển giao</h2>
       <p>
-        Theo dõi trạng thái khai thác thực tế của các văn bằng Sáng chế &amp; Giải pháp hữu ích Việt Nam: đang ứng dụng sản xuất, mở chào chuyển giao quyền sử dụng (Li-xăng), thử nghiệm R&amp;D hoặc đã thuộc phạm vi công cộng.
+        Tóm lược sáng chế thành 4 khối dễ đọc cho chủ doanh nghiệp: vấn đề thực tiễn giải quyết, giải pháp kỹ thuật &amp; điểm mới, tiềm năng thị trường &amp; vòng đời công nghệ, và cách thức kết nối hợp tác trực tiếp với chủ bằng.
       </p>
+    </div>
+
+    <div class="transfer-filter-bar">
+      <div class="transfer-search-wrap">
+        <span class="transfer-search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <input type="search" id="transferSearchInput" class="transfer-search-input" placeholder="Tìm theo bài toán, tên công nghệ, ngành, chủ bằng..." oninput="transferCurrentPage = 1; renderTransferShowcase();" aria-label="Tìm nhanh công nghệ chuyển giao" />
+      </div>
+      <select id="transferSectorSelect" class="transfer-filter-select" onchange="transferCurrentPage = 1; renderTransferShowcase();" aria-label="Lọc theo ngành kinh doanh">
+        <option value="all">Tất cả ngành kinh doanh</option>
+        <option value="energy">Năng lượng &amp; Pin</option>
+        <option value="ict">Viễn thông &amp; AI/Bán dẫn</option>
+        <option value="health">Y dược &amp; Sinh học</option>
+        <option value="industry">Cơ khí &amp; Tự động hóa</option>
+        <option value="materials">Vật liệu &amp; Hóa học</option>
+        <option value="agri">Nông nghiệp &amp; Thực phẩm</option>
+        <option value="construction">Xây dựng &amp; Hạ tầng</option>
+      </select>
+      <select id="transferFilterSelect" class="transfer-filter-select" onchange="transferCurrentPage = 1; renderTransferShowcase();" aria-label="Lọc theo trạng thái khai thác">
+        <option value="ALL">Tất cả trạng thái khai thác</option>
+        <option value="OPEN_FOR_LICENSING">Đang chào chuyển giao / Li-xăng</option>
+        <option value="IN_HOUSE_PRODUCTION">Đang khai thác sản xuất</option>
+        <option value="LICENSED_OR_ASSIGNED">Đã chuyển giao quyền sử dụng</option>
+        <option value="PILOT_RND">Đang thử nghiệm R&amp;D / Pilot</option>
+        <option value="PUBLIC_DOMAIN">Tự do khai thác (Công cộng)</option>
+      </select>
+      <span id="transferMatchCount" class="transfer-filter-count">Đang tải...</span>
     </div>
 
     <div class="transfer-layout">
       <div class="surface-panel" style="padding: 16px;">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
-          <h3 class="panel-title" style="margin: 0; font-size: 15px;">Danh mục Văn bằng</h3>
-          <select id="transferFilterSelect" class="field-select" style="width: auto; padding: 5px 9px; font-size: 12.5px;" onchange="transferCurrentPage = 1; renderTransferShowcase();">
-            <option value="ALL">Tất cả trạng thái khai thác</option>
-            <option value="OPEN_FOR_LICENSING">Đang chào chuyển giao / Li-xăng</option>
-            <option value="IN_HOUSE_PRODUCTION">Đang khai thác sản xuất</option>
-            <option value="LICENSED_OR_ASSIGNED">Đã chuyển giao quyền sử dụng</option>
-            <option value="PILOT_RND">Đang thử nghiệm R&amp;D / Pilot</option>
-            <option value="PUBLIC_DOMAIN">Tự do khai thác (Công cộng)</option>
-          </select>
+          <h3 class="panel-title" style="margin: 0; font-size: 15px;">Danh mục Công nghệ</h3>
+          <span style="font-size: 11.5px; color: var(--text-tertiary);">Chọn để đọc Phiếu 4 khối</span>
         </div>
         <div id="transferDirectoryList" style="display: flex; flex-direction: column; gap: 8px;"></div>
         <div id="transferPaginationWrap"></div>
@@ -4085,6 +4754,9 @@ button.exploit-pill:hover {
       <div class="drawer-tabs" role="tablist">
         <button type="button" class="drawer-tab active" id="dTab-overview" onclick="switchDrawerTab('overview')">
           Tổng quan &amp; Khai thác
+        </button>
+        <button type="button" class="drawer-tab" id="dTab-brief" onclick="switchDrawerTab('brief')">
+          Giới thiệu DN
         </button>
         <button type="button" class="drawer-tab" id="dTab-pdf" onclick="switchDrawerTab('pdf')">
           Bản mô tả PDF gốc Cục SHTT
@@ -4321,6 +4993,56 @@ button.exploit-pill:hover {
       </div>
     </div>
   </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: COOPERATION LETTER COMPOSER (#coopLetterModalBackdrop)       -->
+  <!-- ===================================================================== -->
+  <div id="coopLetterModalBackdrop" class="lens-modal-backdrop hidden" onclick="if(event.target===this) closeCoopLetterModal();">
+    <div class="lens-modal-dialog is-wide" role="dialog" aria-modal="true" aria-labelledby="coopModalTitle">
+      <div class="lens-modal-header">
+        <div>
+          <h3 class="lens-modal-title" id="coopModalTitle">Soạn Thư ngỏ Hợp tác &amp; Chuyển giao Công nghệ</h3>
+          <p class="lens-modal-sub" id="coopModalSub">Mẫu thư lịch sự, đi thẳng vào nhu cầu ứng dụng thực tế — có thể chỉnh sửa tự do trước khi sao chép hoặc gửi email.</p>
+        </div>
+        <button type="button" class="lens-modal-close" onclick="closeCoopLetterModal()" aria-label="Đóng hộp thoại Soạn Thư ngỏ">
+          ✕
+        </button>
+      </div>
+      <div class="lens-modal-body">
+        <div class="coop-letter-form-grid">
+          <div>
+            <label class="coop-field-label" for="coopSenderCompany">Tên doanh nghiệp / Đơn vị liên hệ (tùy chọn)</label>
+            <input type="text" id="coopSenderCompany" class="coop-text-input" placeholder="VD: Công ty TNHH Sản xuất Minh Phát" oninput="refreshCoopLetterDraft()" />
+          </div>
+          <div>
+            <label class="coop-field-label" for="coopSenderNeed">Mục đích &amp; Hình thức hợp tác mong muốn</label>
+            <select id="coopSenderNeed" class="coop-text-input" onchange="refreshCoopLetterDraft()">
+              <option value="Nhận li-xăng sản xuất / kinh doanh">Nhận li-xăng sản xuất / kinh doanh</option>
+              <option value="Hợp tác R&amp;D sản xuất thử (Pilot)">Hợp tác R&amp;D sản xuất thử (Pilot)</option>
+              <option value="Mua đứt quyền sở hữu văn bằng">Mua đứt quyền sở hữu văn bằng</option>
+              <option value="Khảo sát kỹ thuật &amp; đánh giá ứng dụng">Khảo sát kỹ thuật &amp; đánh giá ứng dụng</option>
+            </select>
+          </div>
+        </div>
+        <label class="coop-field-label" for="coopLetterTextarea">Nội dung Thư ngỏ đề xuất (có thể chỉnh sửa trực tiếp)</label>
+        <textarea id="coopLetterTextarea" class="coop-letter-preview" spellcheck="false"></textarea>
+      </div>
+      <div class="lens-modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeCoopLetterModal()">Đóng</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="tech-brief-btn-outline" onclick="openCoopLetterMailto()">
+            ✉ Mở ứng dụng Email (mailto:)
+          </button>
+          <button type="button" class="coop-btn-primary" onclick="copyCoopLetterText()">
+            📋 Sao chép nội dung thư
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED 1-PAGE A4 PRINT HOST (VISIBLE ONLY UNDER @media print) -->
+  <div id="techBriefPrintHost" class="tech-brief-print-host hidden" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
   <!-- FOOTER (CLEAN PUBLIC INFO + DISCREET ADMIN CONSOLE LINK)              -->
@@ -7868,7 +8590,7 @@ button.exploit-pill:hover {
 
     function switchDrawerTab(tabName) {
       activeDrawerTab = tabName;
-      for (const t of ["overview", "pdf", "claims", "timeline"]) {
+      for (const t of ["overview", "brief", "pdf", "claims", "timeline"]) {
         const btn = document.getElementById("dTab-" + t);
         if (btn) btn.classList.toggle("active", t === tabName);
       }
@@ -7876,6 +8598,11 @@ button.exploit-pill:hover {
       const body = document.getElementById("drawerContentBody");
       if (!p || !body) return;
       ensureDossierDetailFields(p);
+
+      if (tabName === "brief") {
+        body.innerHTML = buildTechTransferBriefHtml(p, "drawer");
+        return;
+      }
 
       if (tabName === "overview") {
         const secs = p.specification_sections || {};
@@ -8088,6 +8815,7 @@ button.exploit-pill:hover {
         closeCollectionsModal();
         closeExportModal();
         closeGlossaryModal();
+        closeCoopLetterModal();
         closeDirectNoipPdfModal();
         closeDossierDrawer();
       }
@@ -8325,8 +9053,843 @@ button.exploit-pill:hover {
     }
 
     // =========================================================================
-    // VIEW 3: CHUYỂN GIAO CÔNG NGHỆ & HỒ SƠ KHAI THÁC VĂN BẰNG
     // =========================================================================
+    // VIEW 3: HỒ SƠ GIỚI THIỆU CÔNG NGHỆ CHO DOANH NGHIỆP & CHUYỂN GIAO (M05A)
+    // =========================================================================
+    const IPC_MARKET_PROFILE_MAP = {
+      "H01M": {
+        sector: "Pin điện hóa, Lưu trữ năng lượng & Xe điện",
+        sectorGroup: "energy",
+        problemContext: "Pin thương mại hiện hành thường giới hạn mật độ năng lượng, chai nhanh khi sạc công suất lớn hoặc tiềm ẩn rủi ro quá nhiệt trong vận hành.",
+        targetMarket: "Sản xuất pin Lithium-ion/LFP cho xe máy điện, ô tô điện (EV), hệ thống lưu trữ điện năng BESS và thiết bị di động.",
+        beneficiaries: "Nhà máy lắp ráp pack pin, hãng xe điện, chủ đầu tư điện mặt trời/gió và doanh nghiệp công nghiệp dùng nguồn dự phòng.",
+        adoptionChannels: "Li-xăng công thức điện cực/quy trình cell pin, hợp tác nội địa hóa linh kiện pin hoặc chạy thử trên dây chuyền pilot."
+      },
+      "H02J": {
+        sector: "Lưới điện thông minh, Trạm sạc & Quản lý năng lượng",
+        sectorGroup: "energy",
+        problemContext: "Hệ thống phân phối điện và trạm sạc công suất cao dễ phát sinh tổn thất truyền tải, dao động phụ tải và khó cân bằng nguồn tái tạo.",
+        targetMarket: "Hạ tầng trạm sạc xe điện, lưới điện siêu nhỏ (microgrid), nhà máy thông minh và hệ thống quản lý điện năng tòa nhà.",
+        beneficiaries: "Đơn vị vận hành lưới điện, nhà đầu tư trạm sạc EV, ban quản lý khu công nghiệp và doanh nghiệp sản xuất.",
+        adoptionChannels: "Chuyển giao bo mạch điều khiển công suất, li-xăng thuật toán quản lý phụ tải hoặc hợp tác OEM tủ điện thông minh."
+      },
+      "H02S": {
+        sector: "Điện mặt trời & Thiết bị quang điện",
+        sectorGroup: "energy",
+        problemContext: "Tấm pin quang điện lắp đặt ngoài trời thường suy giảm hiệu suất do nhiệt độ cao, bụi bám và chi phí bảo trì lớn.",
+        targetMarket: "Điện mặt trời áp mái nhà xưởng, trang trại quang điện và thiết bị nông nghiệp dùng năng lượng mặt trời.",
+        beneficiaries: "Nhà thầu EPC năng lượng sạch, chủ nhà máy sản xuất xanh và trang trại ứng dụng năng lượng tái tạo.",
+        adoptionChannels: "Li-xăng thiết kế module quang điện/giá đỡ, hợp tác sản xuất phụ kiện hoặc thử nghiệm tại dự án áp mái."
+      },
+      "C25B": {
+        sector: "Điện hóa công nghiệp & Năng lượng Hydro xanh",
+        sectorGroup: "energy",
+        problemContext: "Quy trình điện phân tạo hydro và hóa chất công nghiệp tiêu thụ nhiều điện năng cùng vật liệu xúc tác giá thành cao.",
+        targetMarket: "Sản xuất hydro xanh, hóa chất công nghiệp phát thải thấp và giải pháp lưu trữ năng lượng quy mô lớn.",
+        beneficiaries: "Doanh nghiệp năng lượng tái tạo, nhà máy hóa chất, luyện kim xanh và trung tâm nghiên cứu năng lượng.",
+        adoptionChannels: "Hợp tác phát triển module điện phân thử nghiệm, li-xăng lớp phủ điện cực hoặc liên doanh dự án năng lượng sạch."
+      },
+      "F28D": {
+        sector: "Trao đổi nhiệt, Thu hồi nhiệt thải & Tiết kiệm năng lượng",
+        sectorGroup: "energy",
+        problemContext: "Nhiệt thải từ lò hơi, máy nén và dây chuyền sấy thường bị xả bỏ trực tiếp, làm tăng chi phí nhiên liệu vận hành nhà máy.",
+        targetMarket: "Nhà máy chế biến thực phẩm, dệt nhuộm, hóa chất, xi măng, thép và hệ thống lạnh công nghiệp.",
+        beneficiaries: "Chủ nhà máy dùng lò hơi/nhiệt công nghiệp, nhà thầu cơ điện lạnh (MEP) và công ty dịch vụ năng lượng (ESCO).",
+        adoptionChannels: "Li-xăng thiết kế bộ trao đổi nhiệt, hợp tác chế tạo thiết bị hoặc triển khai nâng cấp nhà máy chia sẻ tiết kiệm."
+      },
+      "B60L": {
+        sector: "Truyền động & Phương tiện giao thông điện",
+        sectorGroup: "energy",
+        problemContext: "Phương tiện điện cần tăng hiệu suất động cơ, tối ưu thu hồi năng lượng phanh và nâng cao độ bền trong điều kiện khí hậu nóng ẩm.",
+        targetMarket: "Xe máy điện, ô tô điện, xe tự hành AGV trong nhà máy và giao thông đô thị không phát thải.",
+        beneficiaries: "Hãng sản xuất xe điện, doanh nghiệp logistics kho bãi và nhà cung ứng linh kiện phụ trợ giao thông.",
+        adoptionChannels: "Li-xăng bộ điều khiển động cơ/bộ sạc, hợp tác OEM cụm truyền động hoặc chạy thử đội xe thương mại."
+      },
+      "H04W": {
+        sector: "Mạng không dây 5G/6G, IoT & Viễn thông di động",
+        sectorGroup: "ict",
+        problemContext: "Mạng truyền thông không dây mật độ thiết bị lớn thường bị nghẽn băng thông, trễ tín hiệu và hao pin nhanh ở cảm biến IoT.",
+        targetMarket: "Hạ tầng 5G, mạng riêng khu công nghiệp (Private 5G), đô thị thông minh và hệ thống cảm biến IoT công nghiệp.",
+        beneficiaries: "Nhà mạng viễn thông, nhà sản xuất thiết bị phát sóng/gateway IoT và doanh nghiệp chuyển đổi số sản xuất.",
+        adoptionChannels: "Li-xăng firmware/giao thức không dây, hợp tác tích hợp phần cứng mạng hoặc chuyển giao module phần mềm."
+      },
+      "H04L": {
+        sector: "Truyền dẫn dữ liệu số & An ninh mạng",
+        sectorGroup: "ict",
+        problemContext: "Hệ thống truyền dữ liệu phân tán tốc độ cao dễ gặp rủi ro mất gói tin, rò rỉ dữ liệu và điểm yếu trong xác thực truy cập.",
+        targetMarket: "An toàn thông tin doanh nghiệp, ngân hàng số, điện toán đám mây và kết nối nhà máy bảo mật.",
+        beneficiaries: "Công ty phần mềm, ngân hàng/Fintech, trung tâm dữ liệu và đơn vị cung cấp giải pháp an ninh mạng.",
+        adoptionChannels: "Cấp phép tích hợp SDK/giao thức bảo mật, hợp tác phát triển sản phẩm SaaS hoặc li-xăng thuật toán."
+      },
+      "H01L": {
+        sector: "Bán dẫn, Vi mạch tích hợp & Quang điện tử",
+        sectorGroup: "ict",
+        problemContext: "Linh kiện bán dẫn đối mặt bài toán thu nhỏ kích thước, tản nhiệt hiệu quả và giữ độ ổn định cao khi sản xuất hàng loạt.",
+        targetMarket: "Thiết kế vi mạch (IC Design), đóng gói kiểm thử bán dẫn (ATP), cảm biến thông minh và quang điện tử.",
+        beneficiaries: "Doanh nghiệp thiết kế/đóng gói bán dẫn, nhà máy lắp ráp điện tử và trung tâm R&D công nghệ cao.",
+        adoptionChannels: "Li-xăng khối thiết kế bán dẫn (Design IP), hợp tác đồng phát triển linh kiện hoặc chuyển giao quy trình đóng gói."
+      },
+      "G06F": {
+        sector: "Xử lý dữ liệu số & Phần mềm công nghiệp",
+        sectorGroup: "ict",
+        problemContext: "Hệ thống phần mềm nghiệp vụ truyền thống xử lý chậm khi dữ liệu lớn, thiếu tự động hóa và khó tích hợp liên nền tảng.",
+        targetMarket: "Chuyển đổi số doanh nghiệp, hệ thống ERP/MES, phân tích dữ liệu lớn và nền tảng dịch vụ số.",
+        beneficiaries: "Doanh nghiệp công nghệ thông tin, nhà máy cần số hóa vận hành và tổ chức dịch vụ thương mại.",
+        adoptionChannels: "Li-xăng thuật toán/kiến trúc phần mềm, hợp tác tích hợp hệ thống hoặc thương mại hóa dạng SaaS."
+      },
+      "G06N": {
+        sector: "Trí tuệ nhân tạo (AI) & Tự động hóa quyết định",
+        sectorGroup: "ict",
+        problemContext: "Dự báo và phân tích thủ công không theo kịp dữ liệu đa chiều theo thời gian thực, tốn nhân lực và dễ sai sót.",
+        targetMarket: "AI công nghiệp, chẩn đoán thông minh, tối ưu chuỗi cung ứng và tự động hóa quy trình doanh nghiệp.",
+        beneficiaries: "Công ty công nghệ, nhà máy thông minh, cơ sở y tế số và doanh nghiệp thương mại - tài chính.",
+        adoptionChannels: "Li-xăng mô hình/quy trình huấn luyện AI, cung cấp API tích hợp hoặc hợp tác R&D tùy biến theo dữ liệu."
+      },
+      "G06V": {
+        sector: "Thị giác máy tính & Kiểm định chất lượng tự động",
+        sectorGroup: "ict",
+        problemContext: "Kiểm tra lỗi sản phẩm và giám sát dây chuyền bằng mắt thường có tốc độ thấp, dễ mỏi mắt và bỏ sót khuyết tật nhỏ.",
+        targetMarket: "Hệ thống kiểm tra lỗi quang học (AOI) nhà máy điện tử/dệt may/thực phẩm, giám sát giao thông và chẩn đoán ảnh.",
+        beneficiaries: "Nhà máy cần kiểm soát chất lượng (QC) tự động, đơn vị tích hợp camera công nghiệp và đô thị thông minh.",
+        adoptionChannels: "Chuyển giao module nhận dạng ảnh, tích hợp lên băng tải hiện có hoặc cung cấp trọn gói phần cứng - phần mềm."
+      },
+      "G06Q": {
+        sector: "Quản trị số, Thương mại điện tử & Truy xuất nguồn gốc",
+        sectorGroup: "ict",
+        problemContext: "Quản lý đơn hàng, truy xuất nguồn gốc và đối soát đa bên thường rời rạc, gây chậm trễ thông tin và khó ngăn ngừa gian lận.",
+        targetMarket: "Logistics truy xuất nguồn gốc nông sản/dược phẩm, thương mại điện tử, fintech và quản trị phân phối.",
+        beneficiaries: "Doanh nghiệp bán lẻ, đơn vị vận tải kho vận, sàn thương mại và hợp tác xã xuất khẩu.",
+        adoptionChannels: "Li-xăng nền tảng phần mềm nghiệp vụ, nhượng quyền triển khai hoặc tích hợp vào hệ thống sẵn có."
+      },
+      "G01N": {
+        sector: "Thiết bị đo lường, Cảm biến & Kiểm nghiệm chất lượng",
+        sectorGroup: "ict",
+        problemContext: "Kiểm nghiệm mẫu trong phòng thí nghiệm truyền thống mất nhiều thời gian chờ đợi và phụ thuộc máy phân tích nhập khẩu đắt tiền.",
+        targetMarket: "Kiểm nghiệm an toàn thực phẩm, quan trắc môi trường, xét nghiệm nhanh y tế và QC nguyên liệu công nghiệp.",
+        beneficiaries: "Trung tâm kiểm nghiệm, phòng QC nhà máy thực phẩm/dược phẩm và nhà sản xuất thiết bị đo lường.",
+        adoptionChannels: "Li-xăng cấu trúc cảm biến/quy trình phân tích, hợp tác sản xuất bộ kit test nhanh hoặc OEM máy đo cầm tay."
+      },
+      "A61K": {
+        sector: "Dược phẩm, Bào chế thuốc & Dược liệu công nghệ cao",
+        sectorGroup: "health",
+        problemContext: "Nhiều hoạt chất dược liệu khó tan, hấp thu kém hoặc quy trình chiết tách truyền thống tốn dung môi và hiệu suất thu hồi thấp.",
+        targetMarket: "Dược phẩm, thực phẩm bảo vệ sức khỏe từ dược liệu Việt Nam, mỹ phẩm sinh học và bào chế tiên tiến.",
+        beneficiaries: "Công ty dược đạt chuẩn GMP, doanh nghiệp thực phẩm chức năng, mỹ phẩm thiên nhiên và vùng trồng dược liệu.",
+        adoptionChannels: "Chuyển giao công thức bào chế/quy trình chiết xuất, hợp tác công bố lưu hành hoặc li-xăng độc quyền sản phẩm."
+      },
+      "A61P": {
+        sector: "Hoạt chất điều trị chuyên khoa & Chăm sóc sức khỏe",
+        sectorGroup: "health",
+        problemContext: "Thị trường thiếu các chế phẩm hỗ trợ điều trị hiệu quả cao, ít tác dụng phụ và có chi phí hợp lý thay thế hàng nhập khẩu.",
+        targetMarket: "Thuốc chuyên khoa, sản phẩm hỗ trợ điều trị bệnh mạn tính và chăm sóc sức khỏe cộng đồng.",
+        beneficiaries: "Doanh nghiệp sản xuất dược phẩm, viện nghiên cứu y dược, bệnh viện và hệ thống phân phối thuốc.",
+        adoptionChannels: "Hợp tác thử nghiệm đánh giá hiệu quả, li-xăng hoạt chất ứng dụng hoặc đồng thương mại hóa chế phẩm."
+      },
+      "A61B": {
+        sector: "Thiết bị y tế chẩn đoán & Theo dõi sức khỏe",
+        sectorGroup: "health",
+        problemContext: "Thiết bị y tế nhập khẩu thường đắt đỏ, cồng kềnh và khó đầu tư đồng bộ cho tuyến bệnh viện địa phương và phòng khám.",
+        targetMarket: "Thiết bị chẩn đoán bệnh viện, phòng khám đa khoa, thiết bị đeo theo dõi sức khỏe và y tế từ xa.",
+        beneficiaries: "Doanh nghiệp sản xuất thiết bị y tế, bệnh viện, phòng khám và đơn vị cung cấp nền tảng y tế số.",
+        adoptionChannels: "Li-xăng thiết kế thiết bị, hợp tác hoàn thiện chứng nhận tiêu chuẩn (ISO 13485) và sản xuất thương mại."
+      },
+      "A61M": {
+        sector: "Vật tư y tế, Thiết bị truyền dẫn & Hỗ trợ điều trị",
+        sectorGroup: "health",
+        problemContext: "Vật tư tiêu hao và dụng cụ đưa thuốc đòi hỏi độ chính xác liều lượng cao, vô trùng và thao tác thuận tiện cho bác sĩ.",
+        targetMarket: "Vật tư y tế bệnh viện, thiết bị hỗ trợ hô hấp/truyền dịch và chăm sóc bệnh nhân tại nhà.",
+        beneficiaries: "Nhà máy sản xuất vật tư y tế, bệnh viện và công ty phân phối thiết bị chăm sóc sức khỏe.",
+        adoptionChannels: "Chuyển giao bản vẽ khuôn mẫu dụng cụ, hợp tác sản xuất OEM vật tư hoặc li-xăng sản xuất hàng loạt."
+      },
+      "C12N": {
+        sector: "Công nghệ sinh học, Vi sinh vật & Enzyme",
+        sectorGroup: "health",
+        problemContext: "Chế phẩm sinh học thường phụ thuộc chủng giống nhập khẩu, dễ giảm hoạt lực trong khí hậu Việt Nam và chi phí lên men cao.",
+        targetMarket: "Chế phẩm vi sinh nông nghiệp/thủy sản, enzyme chế biến thực phẩm, xử lý môi trường và công nghệ sinh học y dược.",
+        beneficiaries: "Doanh nghiệp sản xuất chế phẩm sinh học, nhà máy thức ăn chăn nuôi, thực phẩm lên men và công ty môi trường.",
+        adoptionChannels: "Chuyển giao chủng giống kèm quy trình lên men, li-xăng sản xuất enzyme hoặc hợp tác thương mại hóa."
+      },
+      "C07D": {
+        sector: "Hóa dược hữu cơ & Tổng hợp hợp chất tinh khiết",
+        sectorGroup: "materials",
+        problemContext: "Tổng hợp nguyên liệu hóa dược theo quy trình cũ thường nhiều công đoạn, hiệu suất thấp và phát sinh dung môi khó xử lý.",
+        targetMarket: "Sản xuất nguyên liệu làm thuốc (API), hoạt chất bảo vệ thực vật thế hệ mới và hóa chất tinh khiết.",
+        beneficiaries: "Nhà máy hóa dược, doanh nghiệp hóa chất chuyên dụng và phòng thí nghiệm tổng hợp công nghiệp.",
+        adoptionChannels: "Li-xăng quy trình tổng hợp hóa học, hợp tác nâng quy mô mẻ pilot hoặc chuyển giao kỹ thuật tinh chế."
+      },
+      "C08L": {
+        sector: "Vật liệu Polyme, Nhựa kỹ thuật & Composite xanh",
+        sectorGroup: "materials",
+        problemContext: "Nhựa truyền thống khó phân hủy sinh học, độ bền cơ nhiệt còn hạn chế hoặc phụ thuộc hạt nhựa phụ gia nhập khẩu.",
+        targetMarket: "Bao bì phân hủy sinh học, nhựa kỹ thuật ô tô - điện tử, vật liệu nội thất và công nghiệp hỗ trợ.",
+        beneficiaries: "Nhà máy ép phun/đùn nhựa, doanh nghiệp bao bì xanh và nhà sản xuất linh kiện công nghiệp hỗ trợ.",
+        adoptionChannels: "Li-xăng công thức phối trộn hạt nhựa, chạy thử trực tiếp trên máy ép phun - đùn sẵn có của doanh nghiệp."
+      },
+      "C08G": {
+        sector: "Nhựa tổng hợp, Keo dán & Lớp phủ công nghiệp",
+        sectorGroup: "materials",
+        problemContext: "Keo dán và lớp phủ gốc dung môi cũ dễ phát thải VOC, đóng rắn chậm và kém bền trong môi trường ẩm nóng.",
+        targetMarket: "Sơn phủ công nghiệp, keo dán gỗ/bao bì/xây dựng, vật liệu chống thấm và composite nhẹ.",
+        beneficiaries: "Nhà máy sơn - hóa chất xây dựng, doanh nghiệp chế biến gỗ xuất khẩu và nhà sản xuất vật liệu composite.",
+        adoptionChannels: "Chuyển giao công thức nhựa nền, chạy thử mẻ công nghiệp hoặc li-xăng theo phân khúc ứng dụng."
+      },
+      "C02F": {
+        sector: "Xử lý nước cấp, Nước thải & Công nghệ môi trường",
+        sectorGroup: "materials",
+        problemContext: "Nước thải công nghiệp và nước nhiễm mặn/phèn khó xử lý đạt chuẩn với chi phí thấp, thường tốn nhiều hóa chất và diện tích bể.",
+        targetMarket: "Hệ thống xử lý nước thải khu công nghiệp/thủy sản/dệt nhuộm, lọc nước sạch đô thị và tái sử dụng nước.",
+        beneficiaries: "Ban quản lý khu công nghiệp, nhà máy có xả thải, công ty môi trường và đơn vị cấp nước sạch.",
+        adoptionChannels: "Li-xăng vật liệu lọc/quy trình xử lý, hợp tác tổng thầu thi công trạm xử lý hoặc chế tạo module lọc trọn gói."
+      },
+      "B01J": {
+        sector: "Vật liệu xúc tác, Hấp phụ & Công nghệ hóa học",
+        sectorGroup: "materials",
+        problemContext: "Quá trình lọc khí/lỏng và phản ứng hóa học cần vật liệu xúc tác hoạt tính cao, bền nhiệt và tái sinh được nhiều lần.",
+        targetMarket: "Lọc hóa dầu, xử lý khí thải công nghiệp, hóa chất xanh và vật liệu nano hấp phụ.",
+        beneficiaries: "Nhà máy hóa chất, công ty xử lý khí thải/nước thải, nhà sản xuất vật liệu lọc và doanh nghiệp năng lượng.",
+        adoptionChannels: "Chuyển giao quy trình tổng hợp vật liệu xúc tác, thử nghiệm tại tháp phản ứng thực tế hoặc li-xăng sản xuất."
+      },
+      "C04B": {
+        sector: "Vật liệu xây dựng xanh, Bê tông & Gạch không nung",
+        sectorGroup: "construction",
+        problemContext: "Sản xuất xi măng và gạch nung truyền thống phát thải CO2 lớn, tốn tài nguyên đất sét và bỏ phí nguồn tro xỉ công nghiệp.",
+        targetMarket: "Gạch không nung, bê tông nhẹ Geopolyme, vữa khô chuyên dụng và vật liệu cách nhiệt cho công trình xanh.",
+        beneficiaries: "Nhà máy vật liệu xây dựng, chủ đầu tư công trình xanh, nhà thầu hạ tầng và đơn vị xử lý tro xỉ.",
+        adoptionChannels: "Chuyển giao cấp phối và quy trình sản xuất, chạy thử nghiệm mẻ thương mại hoặc li-xăng theo nhà máy."
+      },
+      "E04C": {
+        sector: "Cấu kiện xây dựng đúc sẵn & Kết cấu lắp ghép",
+        sectorGroup: "construction",
+        problemContext: "Thi công đổ tại chỗ truyền thống kéo dài tiến độ, tốn nhân công và khó đảm bảo độ đồng đều chất lượng kết cấu.",
+        targetMarket: "Nhà xưởng lắp ghép, kết cấu bê tông đúc sẵn, sàn/tường nhẹ cách âm cách nhiệt và hạ tầng đô thị.",
+        beneficiaries: "Nhà thầu xây dựng, nhà máy cấu kiện đúc sẵn, chủ đầu tư khu công nghiệp và dự án nhà ở.",
+        adoptionChannels: "Li-xăng thiết kế cấu kiện/mối nối, chuyển giao bộ khuôn đúc và quy trình lắp dựng tại công trường."
+      },
+      "E04B": {
+        sector: "Kết cấu kiến trúc & Tấm tường sàn cách nhiệt",
+        sectorGroup: "construction",
+        problemContext: "Công trình hiện đại cần giảm tải trọng kết cấu, thi công nhanh hơn và chống nóng, chống ồn tốt hơn vật liệu cũ.",
+        targetMarket: "Nhà xưởng công nghiệp, cao ốc văn phòng, nhà lắp ghép thông minh và cải tạo công trình tiết kiệm năng lượng.",
+        beneficiaries: "Công ty tư vấn thiết kế, nhà thầu xây lắp và nhà sản xuất tấm panel/khung kết cấu.",
+        adoptionChannels: "Cấp quyền sử dụng giải pháp kết cấu, hợp tác chế tạo module xây dựng hoặc chuyển giao kỹ thuật thi công."
+      },
+      "E02D": {
+        sector: "Nền móng, Địa kỹ thuật & Hạ tầng ven biển",
+        sectorGroup: "construction",
+        problemContext: "Thi công nền móng trên đất yếu và kè chống sạt lở thường phát sinh chi phí gia cố rất lớn và rủi ro lún nứt.",
+        targetMarket: "Hạ tầng giao thông cầu đường, cảng biển, kè chống sạt lở và khu đô thị xây trên nền đất yếu.",
+        beneficiaries: "Nhà thầu hạ tầng giao thông/thủy lợi, công ty nền móng cọc và ban quản lý dự án đầu tư công.",
+        adoptionChannels: "Li-xăng thiết kế cọc/kết cấu gia cố, hợp tác thi công thí điểm hoặc chuyển giao công nghệ địa kỹ thuật."
+      },
+      "A01G": {
+        sector: "Nông nghiệp thông minh, Tưới tiêu & Nhà màng",
+        sectorGroup: "agri",
+        problemContext: "Canh tác truyền thống phụ thuộc thời tiết, tiêu tốn nước tưới và phân bón, dễ thiệt hại khi hạn mặn hoặc sâu bệnh.",
+        targetMarket: "Trang trại nông nghiệp công nghệ cao, nhà màng/nhà kính, tưới chính xác tự động và vùng chuyên canh xuất khẩu.",
+        beneficiaries: "Doanh nghiệp nông nghiệp, hợp tác xã trồng trọt, nhà cung cấp thiết bị tưới và trang trại IoT.",
+        adoptionChannels: "Chuyển giao quy trình canh tác/thiết bị tưới, triển khai mô hình trình diễn hoặc phân phối trọn gói."
+      },
+      "A01N": {
+        sector: "Bảo vệ thực vật sinh học & Bảo quản nông sản",
+        sectorGroup: "agri",
+        problemContext: "Hóa chất bảo vệ thực vật thông thường dễ để lại dư lượng vượt chuẩn xuất khẩu và gây suy thoái đất canh tác.",
+        targetMarket: "Nông nghiệp hữu cơ, chế phẩm sinh học trừ sâu bệnh và chất bảo quản sau thu hoạch cho trái cây xuất khẩu.",
+        beneficiaries: "Doanh nghiệp vật tư nông nghiệp, hợp tác xã xuất khẩu rau quả và công ty thu mua chế biến nông sản.",
+        adoptionChannels: "Li-xăng công thức chế phẩm sinh học, hợp tác khảo nghiệm lưu hành và sản xuất quy mô thương mại."
+      },
+      "A23L": {
+        sector: "Chế biến thực phẩm, Nông sản & Đồ uống dinh dưỡng",
+        sectorGroup: "agri",
+        problemContext: "Nông sản thường phải bán thô giá thấp, hao hụt sau thu hoạch lớn và dễ mất dưỡng chất khi chế biến nhiệt thông thường.",
+        targetMarket: "Thực phẩm chế biến sâu, đồ uống dinh dưỡng, thực phẩm tiện lợi và nông sản xuất khẩu giá trị cao.",
+        beneficiaries: "Nhà máy chế biến thực phẩm, doanh nghiệp xuất khẩu nông sản, startup F&B và hợp tác xã đặc sản vùng miền.",
+        adoptionChannels: "Chuyển giao công thức & quy trình chế biến chuẩn hóa, chạy thử mẻ pilot hoặc li-xăng công nghệ."
+      },
+      "F26B": {
+        sector: "Công nghệ sấy bơm nhiệt & Bảo quản nông dược",
+        sectorGroup: "agri",
+        problemContext: "Sấy nông sản, thủy sản và dược liệu bằng phương pháp cũ gây sẫm màu, thất thoát hoạt chất và tốn nhiều điện năng.",
+        targetMarket: "Chế biến nông sản khô, dược liệu cao cấp, thủy sản sấy và thực phẩm ăn liền chất lượng xuất khẩu.",
+        beneficiaries: "Cơ sở chế biến nông thủy sản, doanh nghiệp dược liệu, nhà chế tạo máy sấy và hợp tác xã xuất khẩu.",
+        adoptionChannels: "Li-xăng bản vẽ máy sấy, hợp tác chế tạo thiết bị theo đơn hàng hoặc chuyển giao quy trình sấy tối ưu."
+      },
+      "F04D": {
+        sector: "Cơ khí động lực, Máy bơm & Thông gió công nghiệp",
+        sectorGroup: "industry",
+        problemContext: "Máy bơm và quạt công nghiệp thường có tổn thất thủy lực cao, rung ồn lớn và tiêu thụ nhiều điện khi chạy liên tục.",
+        targetMarket: "Hệ thống cấp thoát nước, trạm bơm nông nghiệp/thủy lợi, thông gió nhà xưởng và công nghiệp nặng.",
+        beneficiaries: "Nhà chế tạo cơ khí, nhà thầu cơ điện, khu công nghiệp và đơn vị vận hành trạm bơm.",
+        adoptionChannels: "Li-xăng thiết kế cánh bơm/buồng xoắn, hợp tác đúc mẫu thử hoặc chuyển giao sản xuất hàng loạt."
+      },
+      "B25J": {
+        sector: "Robot công nghiệp & Tự động hóa dây chuyền",
+        sectorGroup: "industry",
+        problemContext: "Công đoạn gắp lắp, đóng gói và gia công thủ công thiếu đồng đều năng suất, tốn nhân công và khó mở rộng ca chạy máy.",
+        targetMarket: "Tự động hóa nhà máy điện tử, cơ khí chính xác, kho vận thông minh và đóng gói thực phẩm - dược phẩm.",
+        beneficiaries: "Nhà máy sản xuất cần tự động hóa, doanh nghiệp tích hợp hệ thống (SI) và nhà chế tạo máy công nghiệp.",
+        adoptionChannels: "Chuyển giao thiết kế tay máy/bộ điều khiển, hợp tác tích hợp vào dây chuyền hoặc OEM thiết bị."
+      },
+      "B65D": {
+        sector: "Bao bì công nghiệp & Đóng gói thông minh",
+        sectorGroup: "industry",
+        problemContext: "Bao bì và thùng chứa truyền thống dễ móp méo khi vận chuyển, chiếm nhiều diện tích lưu kho và khó chống giả.",
+        targetMarket: "Bao bì thực phẩm - đồ uống, bao bì dược phẩm chống giả, thùng chứa logistics và đóng gói xuất khẩu.",
+        beneficiaries: "Doanh nghiệp sản xuất bao bì, hãng hàng tiêu dùng (FMCG) và đơn vị logistics thương mại điện tử.",
+        adoptionChannels: "Li-xăng thiết kế cấu trúc bao bì, chuyển giao khuôn mẫu hoặc hợp tác sản xuất cung ứng."
+      },
+      "B65G": {
+        sector: "Băng tải, Phân loại & Kho vận tự động",
+        sectorGroup: "industry",
+        problemContext: "Vận chuyển nội bộ và phân loại hàng hóa trong nhà máy/kho bãi thủ công thường gây tắc nghẽn và dễ sai sót đơn hàng.",
+        targetMarket: "Trung tâm phân loại chuyển phát nhanh, kho lạnh nông thủy sản, dây chuyền lắp ráp và cảng logistics.",
+        beneficiaries: "Doanh nghiệp logistics, nhà máy chế biến/lắp ráp và đơn vị chế tạo hệ thống cơ khí tự động.",
+        adoptionChannels: "Chuyển giao thiết kế cơ khí & điều khiển băng tải, hợp tác thi công chìa khóa trao tay."
+      },
+      "A43B": {
+        sector: "Da giày, Vật liệu đàn hồi & Phụ trợ dệt may",
+        sectorGroup: "industry",
+        problemContext: "Ngành da giày cần cải thiện độ êm nhẹ, độ bền bám dính và giảm phế liệu nhựa/cao su trong công đoạn ép đế.",
+        targetMarket: "Sản xuất giày thể thao, giày bảo hộ lao động, đế polyme nhẹ và công nghiệp phụ trợ xuất khẩu.",
+        beneficiaries: "Nhà máy sản xuất/gia công da giày, doanh nghiệp vật liệu phụ trợ và thương hiệu giày nội địa.",
+        adoptionChannels: "Li-xăng cấu trúc đế/khuôn ép, hợp tác chạy mẫu thử hoặc chuyển giao quy trình gia công."
+      },
+      "A": {
+        sector: "Đời sống, Y tế, Nông nghiệp & Thực phẩm",
+        sectorGroup: "agri",
+        problemContext: "Doanh nghiệp tiêu dùng, y dược và nông nghiệp cần nâng cao chất lượng sản phẩm, tính an toàn và giá trị chế biến sâu.",
+        targetMarket: "Thị trường hàng tiêu dùng thiết yếu, chăm sóc sức khỏe, nông nghiệp công nghệ cao và chế biến thực phẩm.",
+        beneficiaries: "Doanh nghiệp sản xuất hàng tiêu dùng, nông nghiệp - thực phẩm, dược mỹ phẩm và người tiêu dùng cuối.",
+        adoptionChannels: "Chuyển giao công thức/quy trình sản xuất, chạy thử nghiệm thương mại hoặc ký hợp đồng li-xăng."
+      },
+      "B": {
+        sector: "Kỹ thuật chế biến, Cơ khí & Tự động hóa vận tải",
+        sectorGroup: "industry",
+        problemContext: "Dây chuyền gia công, đóng gói và thiết bị vận hành truyền thống cần nâng năng suất, độ chính xác và giảm chi phí bảo trì.",
+        targetMarket: "Nhà máy chế biến công nghiệp, cơ khí chế tạo, kho vận logistics và công nghiệp hỗ trợ vận tải.",
+        beneficiaries: "Doanh nghiệp sản xuất công nghiệp, xưởng chế tạo máy và đơn vị cung cấp giải pháp tự động hóa.",
+        adoptionChannels: "Li-xăng thiết kế máy/quy trình gia công, hợp tác chế tạo nguyên mẫu hoặc tích hợp vào dây chuyền."
+      },
+      "C": {
+        sector: "Hóa học, Vật liệu mới & Môi trường",
+        sectorGroup: "materials",
+        problemContext: "Quy trình hóa học và vật liệu truyền thống thường phụ thuộc nguyên liệu nhập khẩu, tốn năng lượng hoặc phát sinh chất thải.",
+        targetMarket: "Vật liệu mới, hóa chất công nghiệp, công nghệ xử lý môi trường và chế phẩm công nghệ sinh học.",
+        beneficiaries: "Nhà máy vật liệu - hóa chất, doanh nghiệp môi trường và đơn vị cần nội địa hóa nguyên liệu đầu vào.",
+        adoptionChannels: "Chuyển giao công thức vật liệu/quy trình phản ứng, chạy thử mẻ pilot hoặc li-xăng công nghệ."
+      },
+      "D": {
+        sector: "Dệt may, Xơ sợi kỹ thuật & Công nghiệp Giấy",
+        sectorGroup: "industry",
+        problemContext: "Ngành dệt nhuộm và giấy cần tiết kiệm nước - năng lượng, giảm phát thải và nâng tính năng cho vật liệu sợi.",
+        targetMarket: "Dệt may xuất khẩu, vải kỹ thuật chuyên dụng, bao bì giấy xanh và phụ trợ thời trang.",
+        beneficiaries: "Nhà máy dệt nhuộm, doanh nghiệp sản xuất giấy - bao bì và nhà cung ứng nguyên phụ liệu xanh.",
+        adoptionChannels: "Li-xăng quy trình xử lý sợi/giấy hoặc hợp tác sản xuất thử nghiệm trên dây chuyền nhà máy."
+      },
+      "E": {
+        sector: "Xây dựng, Kết cấu công trình & Hạ tầng",
+        sectorGroup: "construction",
+        problemContext: "Thi công xây dựng và hạ tầng cần rút ngắn thời gian hoàn thiện, tăng độ bền kết cấu và tối ưu chi phí vật liệu.",
+        targetMarket: "Xây dựng dân dụng, nhà xưởng công nghiệp, hạ tầng giao thông và công trình xanh bền vững.",
+        beneficiaries: "Nhà thầu xây dựng, nhà máy cấu kiện - vật liệu xây dựng và chủ đầu tư dự án hạ tầng.",
+        adoptionChannels: "Li-xăng giải pháp kết cấu/thi công, chuyển giao khuôn đúc hoặc hợp tác dự án thí điểm."
+      },
+      "F": {
+        sector: "Cơ khí động lực, Nhiệt lạnh & Thiết bị năng lượng",
+        sectorGroup: "industry",
+        problemContext: "Thiết bị cơ khí, bơm quạt và hệ thống nhiệt lạnh truyền thống tiêu tốn điện năng và đòi hỏi bảo dưỡng thường xuyên.",
+        targetMarket: "Cơ khí chế tạo, hệ thống nhiệt lạnh công nghiệp, máy bơm và thiết bị tiết kiệm năng lượng.",
+        beneficiaries: "Doanh nghiệp cơ khí chế tạo, nhà máy có hệ thống nhiệt lạnh và nhà thầu cơ điện công nghiệp.",
+        adoptionChannels: "Li-xăng bản vẽ thiết bị, hợp tác OEM chế tạo cụm chi tiết hoặc triển khai nâng cấp nhà máy."
+      },
+      "G": {
+        sector: "Vật lý ứng dụng, Đo lường, Phần mềm & AI",
+        sectorGroup: "ict",
+        problemContext: "Vận hành, đo kiểm chất lượng và phân tích dữ liệu theo cách thủ công khó đáp ứng tốc độ và độ chính xác công nghiệp.",
+        targetMarket: "Thiết bị đo kiểm - cảm biến, phần mềm công nghiệp, trí tuệ nhân tạo (AI) và chuyển đổi số doanh nghiệp.",
+        beneficiaries: "Doanh nghiệp công nghệ, trung tâm kiểm định, nhà máy thông minh và tổ chức số hóa quy trình.",
+        adoptionChannels: "Li-xăng thuật toán/phần mềm/thiết kế cảm biến, tích hợp hệ thống hoặc thương mại hóa giải pháp số."
+      },
+      "H": {
+        sector: "Điện công nghiệp, Năng lượng, Bán dẫn & Viễn thông",
+        sectorGroup: "energy",
+        problemContext: "Hệ thống điện, lưu trữ năng lượng và viễn thông cần hiệu suất chuyển đổi cao hơn, vận hành ổn định và giảm tổn thất.",
+        targetMarket: "Thiết bị điện công nghiệp, năng lượng tái tạo - pin lưu trữ, linh kiện điện tử và viễn thông.",
+        beneficiaries: "Nhà sản xuất thiết bị điện - điện tử, doanh nghiệp năng lượng, viễn thông và khu công nghiệp.",
+        adoptionChannels: "Li-xăng thiết kế mạch/thiết bị, hợp tác sản xuất OEM linh kiện hoặc chuyển giao module công nghệ."
+      }
+    };
+
+    const TECH_BRIEF_FALLBACK_PROFILE = {
+      sector: "Công nghệ Kỹ thuật Đa ngành & Sản xuất Công nghiệp",
+      sectorGroup: "industry",
+      problemContext: "Các quy trình và thiết bị truyền thống thường tiêu tốn nhiều năng lượng, phụ thuộc nguyên liệu nhập khẩu hoặc khó ổn định chất lượng khi sản xuất quy mô lớn.",
+      targetMarket: "Sản xuất công nghiệp ứng dụng, cải tiến dây chuyền nhà máy và nội địa hóa sản phẩm kỹ thuật tại Việt Nam.",
+      beneficiaries: "Doanh nghiệp sản xuất vừa và lớn, xưởng chế tạo kỹ thuật và đơn vị tìm kiếm công nghệ nâng cao năng suất.",
+      adoptionChannels: "Đàm phán hợp đồng li-xăng chuyển giao quyền sử dụng, hợp tác thử nghiệm pilot tại nhà máy hoặc đặt hàng R&D."
+    };
+
+    function foldBriefSearchText(raw) {
+      return String(raw || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+    }
+
+    function resolvePatentMarketProfile(p) {
+      const codes = (p && Array.isArray(p.ipc_codes)) ? p.ipc_codes : [];
+      for (let i = 0; i < codes.length; i++) {
+        const c = String(codes[i] || "").trim().toUpperCase();
+        const k4 = c.slice(0, 4);
+        if (k4 && IPC_MARKET_PROFILE_MAP[k4]) {
+          return Object.assign({ matchedIpc: k4 }, IPC_MARKET_PROFILE_MAP[k4]);
+        }
+      }
+      for (let i = 0; i < codes.length; i++) {
+        const c = String(codes[i] || "").trim().toUpperCase();
+        const k1 = c.slice(0, 1);
+        if (k1 && IPC_MARKET_PROFILE_MAP[k1]) {
+          return Object.assign({ matchedIpc: k1 }, IPC_MARKET_PROFILE_MAP[k1]);
+        }
+      }
+      return Object.assign({ matchedIpc: "MULTI" }, TECH_BRIEF_FALLBACK_PROFILE);
+    }
+
+    let _ipcLifecycleCacheMap = null;
+    let _ipcLifecycleCacheCount = -1;
+
+    function getIpcLifecycleStats(ipc4, p) {
+      const cleanIpc4 = String(ipc4 || "").trim().toUpperCase().slice(0, 4);
+      if (!_ipcLifecycleCacheMap || _ipcLifecycleCacheCount !== PATENTS_DB.length) {
+        const statsMap = new Map();
+        for (let i = 0; i < PATENTS_DB.length; i++) {
+          const item = PATENTS_DB[i];
+          const c0 = (item.ipc_codes && item.ipc_codes[0]) ? String(item.ipc_codes[0]).trim().toUpperCase().slice(0, 4) : "";
+          if (!c0) continue;
+          let rec = statsMap.get(c0);
+          if (!rec) {
+            rec = { total: 0, recent21_26: 0, prev15_20: 0 };
+            statsMap.set(c0, rec);
+          }
+          rec.total += 1;
+          const fy = parseInt(String(item.filing_date || item.grant_date || "").slice(0, 4), 10);
+          if (fy >= 2021 && fy <= 2026) rec.recent21_26 += 1;
+          else if (fy >= 2015 && fy <= 2020) rec.prev15_20 += 1;
+        }
+        _ipcLifecycleCacheMap = statsMap;
+        _ipcLifecycleCacheCount = PATENTS_DB.length;
+      }
+
+      const bucket = (cleanIpc4 && _ipcLifecycleCacheMap.get(cleanIpc4)) || { total: 0, recent21_26: 0, prev15_20: 0 };
+      let growthPct = 0;
+      if (bucket.prev15_20 > 0) {
+        growthPct = Math.round(((bucket.recent21_26 - bucket.prev15_20) / bucket.prev15_20) * 100);
+      } else if (bucket.recent21_26 > 0) {
+        growthPct = 100;
+      }
+
+      const curYear = new Date().getFullYear();
+      let remainYears = null;
+      if (p) {
+        const expStr = String(p.expiration_date || "").trim();
+        const expY = parseInt(expStr.slice(0, 4), 10);
+        if (expY > 1980) {
+          remainYears = Math.max(0, expY - curYear);
+        } else if (p.filing_date) {
+          const fy = parseInt(String(p.filing_date).slice(0, 4), 10);
+          if (fy > 1980) {
+            const term = p.patent_type === "UTILITY_SOLUTION" ? 10 : 20;
+            remainYears = Math.max(0, (fy + term) - curYear);
+          }
+        }
+      }
+
+      const isPublicDomain = !!(p && (
+        p.fto_status === "PUBLIC_DOMAIN" ||
+        ["TERMINATED", "EXPIRED", "REFUSED", "WITHDRAWN"].includes(p.status_group) ||
+        remainYears === 0
+      ));
+
+      let stageLabel = "Trưởng thành · Sẵn sàng đại trà";
+      let stageClass = "lc-mature";
+      let stageNote = "Công nghệ đã ổn định trên thị trường, thuận lợi để chuyển giao nhanh vào dây chuyền sản xuất sẵn có.";
+
+      if (isPublicDomain) {
+        stageLabel = "Hết hạn độc quyền · Tự do khai thác FTO";
+        stageClass = "lc-fto";
+        stageNote = "Giải pháp thuộc phạm vi công cộng tại Việt Nam — doanh nghiệp được tự do học hỏi và ứng dụng mà không lo vi phạm độc quyền.";
+      } else if ((remainYears !== null && remainYears >= 14) || (growthPct >= 35 && (remainYears === null || remainYears >= 8))) {
+        stageLabel = "Mới nổi · Tăng trưởng nhanh";
+        stageClass = "lc-emerging";
+        stageNote = "Xu hướng nộp đơn mới tăng tốc mạnh, biên độ bảo hộ còn dài — phù hợp đi sớm để chiếm lợi thế dẫn đầu.";
+      } else if ((remainYears !== null && remainYears >= 7) || growthPct >= 5) {
+        stageLabel = "Đang mở rộng ứng dụng";
+        stageClass = "lc-growth";
+        stageNote = "Công nghệ đang ở giai đoạn thương mại hóa rộng rãi, cân bằng tốt giữa tính mới và mức độ sẵn sàng sản xuất.";
+      }
+
+      return {
+        ipc4: cleanIpc4 || "—",
+        total: bucket.total,
+        recent21_26: bucket.recent21_26,
+        prev15_20: bucket.prev15_20,
+        growthPct,
+        remainYears: isPublicDomain ? 0 : remainYears,
+        stageLabel,
+        stageClass,
+        stageNote,
+        isPublicDomain
+      };
+    }
+
+    function extractBusinessProblemAndNovelty(p, profile) {
+      const titleClean = formatReadablePatentTitle(p.title_vi || "Giải pháp kỹ thuật");
+      const cleanAbs = getCleanCardAbstract(p);
+      const secs = p.specification_sections || {};
+      const rawBg = String(secs.background_art || "").trim();
+      const hasCustomBg = rawBg && !rawBg.includes("Cổng dữ liệu Sở hữu công nghiệp") && rawBg.length > 35;
+      const rawEssence = String(secs.technical_essence || "").trim();
+      const hasCustomEssence = rawEssence && rawEssence.toLowerCase() !== titleClean.toLowerCase() && rawEssence.length > 45;
+      const rawEffect = String(secs.technical_effect || "").trim();
+      const hasCustomEffect = rawEffect && !rawEffect.includes("thẩm định nội dung đáp ứng các điều kiện") && !rawEffect.includes("thẩm định hình thức") && rawEffect.length > 35;
+
+      let claim1Text = "";
+      if (Array.isArray(p.claims) && p.claims.length > 0) {
+        const c1 = String(p.claims[0].claim_text_vi || "").trim();
+        if (c1 && !c1.includes("mở tab Bản mô tả PDF gốc Cục SHTT")) {
+          claim1Text = c1;
+        }
+      }
+
+      let problemText = hasCustomBg ? rawBg : profile.problemContext;
+      if (!problemText.includes(titleClean.slice(0, 24))) {
+        problemText += ` Giải pháp "${titleClean}" được phát triển nhằm tháo gỡ trực tiếp bài toán này trong lĩnh vực ${profile.sector.toLowerCase()}.`;
+      }
+
+      let solutionText = "";
+      if (cleanAbs) {
+        solutionText = cleanAbs;
+      } else if (hasCustomEssence) {
+        solutionText = rawEssence;
+      } else {
+        const docType = p.patent_type === "UTILITY_SOLUTION" ? "giải pháp hữu ích" : "sáng chế";
+        solutionText = `Đây là ${docType} về "${titleClean}" do ${p.applicant_name || "chủ văn bằng"} phát triển thuộc nhóm kỹ thuật ${profile.sector}. Bản mô tả chi tiết cấu trúc, thông số vận hành và bản vẽ kỹ thuật được lưu nguyên bản tại tài liệu công bố của Cục SHTT.`;
+      }
+
+      let noveltyPoint = "";
+      if (claim1Text) {
+        const trimmedClaim = claim1Text.length > 290 ? (claim1Text.slice(0, 287) + "...") : claim1Text;
+        noveltyPoint = `Điểm cốt lõi được bảo hộ (Tóm lược Yêu cầu số 1): ${trimmedClaim}`;
+      } else if (hasCustomEffect) {
+        noveltyPoint = `Giá trị cải tiến nổi bật: ${rawEffect}`;
+      } else if (cleanAbs && cleanAbs.length > 140) {
+        const sentences = cleanAbs.split(/(?<=[.!?])\s+/).filter(s => s.length > 25);
+        const pick = sentences.find(s => /đặc trưng|khác biệt|cải tiến|giúp|giảm|tăng|tối ưu|bao gồm|nhờ đó|hiệu quả/i.test(s)) || sentences[sentences.length - 1] || "";
+        noveltyPoint = pick
+          ? `Điểm nhấn kỹ thuật đáng chú ý: ${pick}`
+          : `Trọng tâm đổi mới nằm ở cấu trúc/quy trình "${titleClean}" giúp nâng hiệu suất vận hành và tính ổn định khi triển khai thực tế.`;
+      } else {
+        noveltyPoint = `Trọng tâm đổi mới nằm ở thiết kế/quy trình "${titleClean}" đã được công bố chính thức (${p.grant_no ? ('Bằng #' + p.grant_no) : ('Đơn ' + p.application_no)}), phù hợp để bộ phận kỹ thuật đối chiếu bản vẽ PDF gốc trước khi thử nghiệm.`;
+      }
+
+      return { titleClean, problemText, solutionText, noveltyPoint };
+    }
+
+    function buildTechTransferBriefHtml(p, contextMode) {
+      if (!p) return `<div class="advisory-box">Chưa chọn hồ sơ sáng chế để hiển thị Phiếu Giới thiệu Công nghệ.</div>`;
+      ensureDossierDetailFields(p);
+      const profile = resolvePatentMarketProfile(p);
+      const ipc0 = (p.ipc_codes && p.ipc_codes[0]) ? String(p.ipc_codes[0]).trim() : "";
+      const ipc4 = ipc0.slice(0, 4).toUpperCase();
+      const lc = getIpcLifecycleStats(ipc4, p);
+      const nar = extractBusinessProblemAndNovelty(p, profile);
+      const st = getStatusPresentation(p);
+      const ex = getExploitationPresentation(p);
+      const appAttr = escapeHtmlAttr(p.application_no);
+      const hasPdf = hasVerifiedNoipPdf(p);
+      const isDrawer = contextMode === "drawer";
+      const refNo = p.grant_no ? (`Bằng #${p.grant_no} · Đơn ${p.application_no}`) : (`Đơn ${p.application_no}`);
+      const remainText = lc.isPublicDomain
+        ? "0 năm (Đã mở tự do FTO)"
+        : (lc.remainYears !== null ? `Còn khoảng ${lc.remainYears} năm bảo hộ` : "Đang cập nhật thời hạn");
+      const growthSign = lc.growthPct > 0 ? `+${lc.growthPct}%` : `${lc.growthPct}%`;
+      const ipcDensityText = lc.total > 0
+        ? `IPC ${lc.ipc4}: ${lc.total.toLocaleString("vi-VN")} hồ sơ · Giai đoạn 2021–2026: ${lc.recent21_26.toLocaleString("vi-VN")} (${growthSign} so với 2015–2020)`
+        : `Phân lớp IPC ${ipc0 || "Đa ngành"} · Ngành ${profile.sector}`;
+
+      const coopModels = lc.isPublicDomain
+        ? ["Tự do ứng dụng vào sản xuất (FTO)", "Mời tác giả tư vấn kỹ thuật triển khai", "Cải tiến tạo sáng chế phái sinh"]
+        : ["Nhận li-xăng sản xuất / phân phối", "Hợp tác R&D sản xuất thử (Pilot)", "Mua đứt quyền sở hữu văn bằng"];
+
+      const coopGuidance = lc.isPublicDomain
+        ? `Công nghệ này hiện thuộc phạm vi công cộng tại Việt Nam. Doanh nghiệp có thể nghiên cứu áp dụng trực tiếp vào sản xuất mà không cần trả phí bản quyền; đồng thời vẫn có thể gửi Thư ngỏ mời nhóm tác giả (${p.applicant_name || "đơn vị chủ trì"}) cố vấn triển khai để rút ngắn thời gian thử nghiệm.`
+        : `Để đưa công nghệ vào dây chuyền hoặc thương mại hóa hợp pháp tại Việt Nam, doanh nghiệp nên gửi Thư ngỏ Hợp tác tới chủ văn bằng (${p.applicant_name || "đơn vị sở hữu"}) nêu rõ quy mô ứng dụng dự kiến và hình thức hợp tác mong muốn.`;
+
+      return `
+        <div class="tech-brief-sheet ${isDrawer ? 'is-drawer-mode' : ''}" id="techBriefPrintTarget">
+          <div class="tech-brief-header">
+            <div class="tech-brief-kicker">
+              <span class="tech-brief-doc-tag">Phiếu Giới thiệu Công nghệ · Doanh nghiệp &amp; Chuyển giao</span>
+              <div class="badge-cluster">
+                <span class="status-pill ${st.cls}">${st.label}</span>
+                <span class="exploit-pill ${ex.cls}"><span class="exploit-dot"></span><span>${escapeHtmlAttr(ex.shortLabel)}</span></span>
+                <span class="lifecycle-pill ${lc.stageClass}">${escapeHtmlAttr(lc.stageLabel)}</span>
+              </div>
+            </div>
+            <h3 class="tech-brief-title">${escapeHtmlAttr(nar.titleClean)}</h3>
+            <div class="tech-brief-meta">
+              <span>Chủ bằng / Đơn vị: <strong>${escapeHtmlAttr(p.applicant_name || "Đang cập nhật")}</strong></span>
+              <span>Mã hồ sơ: <strong class="mono">${escapeHtmlAttr(refNo)}</strong></span>
+              <span>Ngành ứng dụng: <strong>${escapeHtmlAttr(profile.sector)}</strong></span>
+              <span>Hiệu lực còn lại: <strong>${escapeHtmlAttr(remainText)}</strong></span>
+            </div>
+            <div class="tech-brief-actions no-print">
+              <button type="button" class="coop-btn-primary" onclick="openCoopLetterModal('${appAttr}')">
+                ✉ Soạn Thư ngỏ Hợp tác
+              </button>
+              <button type="button" class="tech-brief-btn-outline" onclick="printTechBriefSheet('${appAttr}')">
+                🖨 In / Lưu Phiếu A4
+              </button>
+              ${hasPdf ? `
+                <button type="button" class="tech-brief-btn-outline" onclick="openDirectNoipPdfModal('${appAttr}')">
+                  📄 Đọc PDF gốc Cục SHTT
+                </button>
+              ` : ""}
+              ${!isDrawer ? `
+                <button type="button" class="btn-soft" onclick="openDossierDrawer('${appAttr}', 'overview')">
+                  ✎ Hồ sơ &amp; Cập nhật khai thác
+                </button>
+                <button type="button" class="btn-secondary" onclick="openDossierDrawer('${appAttr}', 'claims')">
+                  Xem Claims
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="brief-blocks-grid">
+            <!-- KHỐI 1: VẤN ĐỀ THỰC TIỄN GIẢI QUYẾT -->
+            <section class="brief-block">
+              <div class="brief-block-head">
+                <span class="brief-block-num">01</span>
+                <div>
+                  <h4 class="brief-block-title">Vấn đề thực tiễn mà sáng chế giải quyết</h4>
+                  <div class="brief-block-subtitle">Nút thắt vận hành, chi phí hoặc chất lượng trong thực tế sản xuất</div>
+                </div>
+              </div>
+              <div class="brief-block-body">
+                <p>${escapeHtmlAttr(nar.problemText)}</p>
+              </div>
+            </section>
+
+            <!-- KHỐI 2: GIẢI PHÁP KỸ THUẬT & ĐIỂM MỚI -->
+            <section class="brief-block">
+              <div class="brief-block-head">
+                <span class="brief-block-num">02</span>
+                <div>
+                  <h4 class="brief-block-title">Giải pháp kỹ thuật đã áp dụng &amp; Điểm mới</h4>
+                  <div class="brief-block-subtitle">Cách tiếp cận công nghệ và yếu tố tạo khác biệt của sáng chế</div>
+                </div>
+              </div>
+              <div class="brief-block-body">
+                <p>${escapeHtmlAttr(nar.solutionText)}</p>
+                <div class="brief-novelty-callout">
+                  <span class="brief-novelty-label">★ Điểm mới &amp; Giá trị cốt lõi</span>
+                  <div>${escapeHtmlAttr(nar.noveltyPoint)}</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- KHỐI 3: TIỀM NĂNG THỊ TRƯỜNG (3 THẺ) -->
+            <section class="brief-block">
+              <div class="brief-block-head">
+                <span class="brief-block-num">03</span>
+                <div>
+                  <h4 class="brief-block-title">Tiềm năng thị trường của giải pháp</h4>
+                  <div class="brief-block-subtitle">Phân tích ứng dụng thương mại, nhóm khách hàng mục tiêu và vòng đời công nghệ</div>
+                </div>
+              </div>
+              <div class="market-tri-grid">
+                <div class="market-mini-card">
+                  <div class="market-mini-label">Thị trường ứng dụng</div>
+                  <div class="market-mini-val">${escapeHtmlAttr(profile.targetMarket)}</div>
+                </div>
+                <div class="market-mini-card">
+                  <div class="market-mini-label">Đối tượng thụ hưởng</div>
+                  <div class="market-mini-val">${escapeHtmlAttr(profile.beneficiaries)}</div>
+                </div>
+                <div class="market-mini-card">
+                  <div class="market-mini-label">Vòng đời công nghệ &amp; Mật độ IPC</div>
+                  <div><span class="lifecycle-pill ${lc.stageClass}">${escapeHtmlAttr(lc.stageLabel)}</span></div>
+                  <div class="market-mini-sub">${escapeHtmlAttr(lc.stageNote)}</div>
+                  <div class="ipc-density-badge">${escapeHtmlAttr(ipcDensityText)}</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- KHỐI 4: CƠ HỘI & CÁCH THỨC HỢP TÁC VỚI CHỦ BẰNG -->
+            <section class="brief-block is-amber">
+              <div class="brief-block-head">
+                <span class="brief-block-num">04</span>
+                <div>
+                  <h4 class="brief-block-title">Cơ hội &amp; Cách thức hợp tác với chủ bằng</h4>
+                  <div class="brief-block-subtitle">Trạng thái thương mại hóa, lộ trình tiếp nhận và công cụ liên hệ nhanh</div>
+                </div>
+              </div>
+              <div class="coop-callout-box">
+                <div class="coop-owner-row">
+                  <div style="font-size:13.5px; color:var(--ink-1);">
+                    Chủ sở hữu văn bằng: <strong>${escapeHtmlAttr(p.applicant_name || "Đang cập nhật")}</strong>
+                  </div>
+                  <span class="exploit-pill ${ex.cls}"><span class="exploit-dot"></span><span>${escapeHtmlAttr(ex.shortLabel)}</span></span>
+                </div>
+                <div style="font-size:13.5px; line-height:1.6; color:var(--ink-2);">
+                  ${escapeHtmlAttr(p.commercialization_note || coopGuidance)}
+                </div>
+                <div style="font-size:13px; line-height:1.55; color:var(--ink-2);">
+                  <strong>Kênh triển khai phù hợp:</strong> ${escapeHtmlAttr(profile.adoptionChannels)}
+                </div>
+                <div class="coop-models-chips">
+                  ${coopModels.map(m => `<span class="coop-model-chip">${escapeHtmlAttr(m)}</span>`).join("")}
+                </div>
+                <div class="tech-brief-actions no-print" style="border-top:none; padding-top:4px;">
+                  <button type="button" class="coop-btn-primary" onclick="openCoopLetterModal('${appAttr}')">
+                    ✉ Soạn Thư ngỏ Hợp tác ngay
+                  </button>
+                  <button type="button" class="tech-brief-btn-outline" onclick="printTechBriefSheet('${appAttr}')">
+                    🖨 Xuất Phiếu Công nghệ 1 trang A4
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    let activeCoopModalAppNo = "";
+
+    function openCoopLetterModal(appNo) {
+      const p = findDossierByApp(appNo);
+      if (!p) return;
+      ensureDossierDetailFields(p);
+      activeCoopModalAppNo = p.application_no;
+      const titleEl = document.getElementById("coopModalTitle");
+      const subEl = document.getElementById("coopModalSub");
+      if (titleEl) titleEl.textContent = "Soạn Thư ngỏ Hợp tác & Chuyển giao Công nghệ";
+      if (subEl) {
+        const refNo = p.grant_no ? (`Bằng #${p.grant_no}`) : (`Đơn ${p.application_no}`);
+        subEl.textContent = `Gửi tới: ${p.applicant_name || "Chủ sở hữu văn bằng"} • ${refNo} — ${formatReadablePatentTitle(p.title_vi).slice(0, 72)}`;
+      }
+      refreshCoopLetterDraft();
+      const backdrop = document.getElementById("coopLetterModalBackdrop");
+      if (backdrop) backdrop.classList.remove("hidden");
+    }
+
+    function refreshCoopLetterDraft() {
+      const p = findDossierByApp(activeCoopModalAppNo);
+      const area = document.getElementById("coopLetterTextarea");
+      if (!p || !area) return;
+      const profile = resolvePatentMarketProfile(p);
+      const companyEl = document.getElementById("coopSenderCompany");
+      const needEl = document.getElementById("coopSenderNeed");
+      const senderCompany = (companyEl && companyEl.value.trim()) ? companyEl.value.trim() : "[Tên doanh nghiệp / Đơn vị của Quý vị]";
+      const senderNeed = (needEl && needEl.value) ? needEl.value : "Nhận li-xăng sản xuất / kinh doanh";
+      const titleClean = formatReadablePatentTitle(p.title_vi);
+      const refDoc = p.grant_no
+        ? `Bằng độc quyền số ${p.grant_no} (Đơn số ${p.application_no})`
+        : `Hồ sơ đơn sáng chế số ${p.application_no}`;
+      const ownerName = p.applicant_name || "Quý Chủ sở hữu văn bằng";
+      const todayStr = new Date().toLocaleDateString("vi-VN");
+
+      area.value =
+`THƯ NGỎ ĐỀ XUẤT HỢP TÁC & CHUYỂN GIAO CÔNG NGHỆ
+Ngày ${todayStr}
+
+Kính gửi: ${ownerName}
+
+Tôi là đại diện của ${senderCompany}. Thông qua Cổng thông tin Sáng chế Việt Nam (VietnamPatent), chúng tôi rất ấn tượng với giải pháp kỹ thuật:
+- Tên công nghệ: ${titleClean}
+- Mã hồ sơ Cục SHTT: ${refDoc}
+- Lĩnh vực ứng dụng: ${profile.sector}
+
+Hiện nay, đơn vị chúng tôi đang tìm kiếm giải pháp công nghệ thực tiễn nhằm giải quyết bài toán vận hành và nâng cao năng lực sản xuất trong mảng ${profile.sector.toLowerCase()}. Sau khi nghiên cứu hồ sơ công bố, chúng tôi nhận thấy sáng chế của Quý đơn vị rất phù hợp với định hướng triển khai của chúng tôi.
+
+Chúng tôi trân trọng đề xuất trao đổi bước đầu theo hình thức: ${senderNeed}.
+
+Rất mong Quý đơn vị sắp xếp một buổi trao đổi trực tuyến hoặc trực tiếp (khoảng 30 phút) để hai bên cùng tìm hiểu thêm về mức độ sẵn sàng công nghệ, điều kiện thử nghiệm mẫu và phương án hợp tác chuyển giao phù hợp.
+
+Thông tin liên hệ của chúng tôi:
+- Đơn vị: ${senderCompany}
+- Người liên hệ / Chức vụ: [Họ và tên — Chức vụ]
+- Điện thoại / Email: [Số điện thoại — Địa chỉ email]
+
+Trân trọng cảm ơn và mong sớm nhận được phản hồi từ Quý đơn vị!`;
+    }
+
+    function closeCoopLetterModal() {
+      const backdrop = document.getElementById("coopLetterModalBackdrop");
+      if (backdrop) backdrop.classList.add("hidden");
+    }
+
+    function copyCoopLetterText() {
+      const area = document.getElementById("coopLetterTextarea");
+      if (!area) return;
+      const text = area.value || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showPortalFeedbackToast("Đã sao chép toàn bộ nội dung Thư ngỏ Hợp tác vào khay nhớ tạm.");
+        }).catch(() => {
+          area.select();
+          document.execCommand("copy");
+          showPortalFeedbackToast("Đã sao chép nội dung Thư ngỏ Hợp tác.");
+        });
+      } else {
+        area.select();
+        document.execCommand("copy");
+        showPortalFeedbackToast("Đã sao chép nội dung Thư ngỏ Hợp tác.");
+      }
+    }
+
+    function openCoopLetterMailto() {
+      const p = findDossierByApp(activeCoopModalAppNo);
+      const area = document.getElementById("coopLetterTextarea");
+      if (!area) return;
+      const refTag = p ? (p.grant_no ? `Bang #${p.grant_no}` : p.application_no) : "Sang che";
+      const subject = encodeURIComponent(`[Đề xuất Hợp tác Chuyển giao Công nghệ] ${refTag} - ${p ? formatReadablePatentTitle(p.title_vi).slice(0, 80) : ""}`);
+      const body = encodeURIComponent(area.value || "");
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    }
+
+    function printTechBriefSheet(appNo) {
+      const p = findDossierByApp(appNo);
+      const host = document.getElementById("techBriefPrintHost");
+      if (!p || !host) return;
+      const printedDate = new Date().toLocaleDateString("vi-VN");
+      const refCode = p.grant_no ? (`Bằng #${p.grant_no} / ${p.application_no}`) : p.application_no;
+      host.innerHTML = buildTechTransferBriefHtml(p, "print") + `
+        <div class="print-a4-footer">
+          <span>VietnamPatent — Phiếu Giới thiệu Công nghệ cho Doanh nghiệp (Tài liệu tham khảo chuyển giao)</span>
+          <span>Mã hồ sơ: ${escapeHtmlAttr(refCode)} · Ngày xuất: ${escapeHtmlAttr(printedDate)}</span>
+        </div>
+      `;
+      host.classList.remove("hidden");
+      host.setAttribute("aria-hidden", "false");
+
+      const cleanupPrintHost = () => {
+        host.classList.add("hidden");
+        host.setAttribute("aria-hidden", "true");
+        host.innerHTML = "";
+        window.removeEventListener("afterprint", cleanupPrintHost);
+      };
+      window.addEventListener("afterprint", cleanupPrintHost);
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanupPrintHost, 1200);
+      }, 80);
+    }
+
     function setTransferPage(p) {
       transferCurrentPage = Math.max(1, p);
       renderTransferShowcase();
@@ -8334,41 +9897,78 @@ button.exploit-pill:hover {
 
     function renderTransferShowcase() {
       const selectEl = document.getElementById("transferFilterSelect");
+      const sectorEl = document.getElementById("transferSectorSelect");
+      const searchEl = document.getElementById("transferSearchInput");
+      const countEl = document.getElementById("transferMatchCount");
+
       const mode = selectEl ? (selectEl.value || "ALL") : "ALL";
+      const sectorFilter = sectorEl ? (sectorEl.value || "all") : "all";
+      const queryNorm = foldBriefSearchText(searchEl ? searchEl.value : "");
+      const queryTokens = queryNorm ? queryNorm.split(/\s+/).filter(Boolean) : [];
       const isAllMode = !mode || mode === "ALL";
+      const hasCustomQueryOrSector = queryTokens.length > 0 || sectorFilter !== "all";
+
       const list = [];
       for (let i = 0; i < PATENTS_DB.length; i++) {
         const p = PATENTS_DB[i];
         const bk = getExploitationBucketKey(p);
+
         if (isAllMode) {
-          if (bk !== "UNRECORDED_ACTIVE") {
-            list.push(p);
+          if (!hasCustomQueryOrSector && bk === "UNRECORDED_ACTIVE") continue;
+        } else {
+          const matchBucket =
+            (mode === "OPEN_FOR_LICENSING" && bk === "OPEN_FOR_LICENSING") ||
+            (mode === "IN_HOUSE_PRODUCTION" && bk === "IN_HOUSE_PRODUCTION") ||
+            (mode === "LICENSED_OR_ASSIGNED" && bk === "LICENSED_OR_ASSIGNED") ||
+            (mode === "PILOT_RND" && bk === "PILOT_RND") ||
+            (mode === "PUBLIC_DOMAIN" && bk === "PUBLIC_DOMAIN_ONLY");
+          if (!matchBucket) continue;
+        }
+
+        if (sectorFilter !== "all") {
+          const prof = resolvePatentMarketProfile(p);
+          if (prof.sectorGroup !== sectorFilter) continue;
+        }
+
+        if (queryTokens.length > 0) {
+          const prof = resolvePatentMarketProfile(p);
+          const hay = foldBriefSearchText(
+            (p.title_vi || "") + " " +
+            (p.applicant_name || "") + " " +
+            (p.application_no || "") + " " +
+            (p.grant_no || "") + " " +
+            ((p.ipc_codes || []).join(" ")) + " " +
+            (prof.sector || "") + " " +
+            (prof.targetMarket || "") + " " +
+            (p.abstract_vi || "")
+          );
+          let allOk = true;
+          for (let t = 0; t < queryTokens.length; t++) {
+            if (!hay.includes(queryTokens[t])) {
+              allOk = false;
+              break;
+            }
           }
-          continue;
+          if (!allOk) continue;
         }
-        if (
-          (mode === "OPEN_FOR_LICENSING" && bk === "OPEN_FOR_LICENSING") ||
-          (mode === "IN_HOUSE_PRODUCTION" && bk === "IN_HOUSE_PRODUCTION") ||
-          (mode === "LICENSED_OR_ASSIGNED" && bk === "LICENSED_OR_ASSIGNED") ||
-          (mode === "PILOT_RND" && bk === "PILOT_RND") ||
-          (mode === "PUBLIC_DOMAIN" && bk === "PUBLIC_DOMAIN_ONLY")
-        ) {
-          list.push(p);
-        }
+
+        list.push(p);
       }
 
-      if (isAllMode) {
-        if (list.length > 0) {
-          list.sort((a, b) => {
-            const ra = (EXPLOITATION_STATUS_META[getExploitationBucketKey(a)] || EXPLOITATION_STATUS_META["UNRECORDED_ACTIVE"]).priorityRank || 0;
-            const rb = (EXPLOITATION_STATUS_META[getExploitationBucketKey(b)] || EXPLOITATION_STATUS_META["UNRECORDED_ACTIVE"]).priorityRank || 0;
-            if (rb !== ra) return rb - ra;
-            return (b._grantNum || 0) - (a._grantNum || 0);
-          });
-        } else if (PATENTS_DB.length > 0) {
-          const fallbackLimit = Math.min(PATENTS_DB.length, 200);
-          for (let i = 0; i < fallbackLimit; i++) list.push(PATENTS_DB[i]);
-        }
+      if (list.length > 0) {
+        list.sort((a, b) => {
+          const ra = (EXPLOITATION_STATUS_META[getExploitationBucketKey(a)] || EXPLOITATION_STATUS_META["UNRECORDED_ACTIVE"]).priorityRank || 0;
+          const rb = (EXPLOITATION_STATUS_META[getExploitationBucketKey(b)] || EXPLOITATION_STATUS_META["UNRECORDED_ACTIVE"]).priorityRank || 0;
+          if (rb !== ra) return rb - ra;
+          return (b._grantNum || 0) - (a._grantNum || 0);
+        });
+      } else if (isAllMode && !hasCustomQueryOrSector && PATENTS_DB.length > 0) {
+        const fallbackLimit = Math.min(PATENTS_DB.length, 200);
+        for (let i = 0; i < fallbackLimit; i++) list.push(PATENTS_DB[i]);
+      }
+
+      if (countEl) {
+        countEl.textContent = `${list.length.toLocaleString("vi-VN")} công nghệ phù hợp`;
       }
 
       const totalPages = Math.max(1, Math.ceil(list.length / TRANSFER_PAGE_SIZE));
@@ -8376,8 +9976,7 @@ button.exploit-pill:hover {
       const slice = list.slice((transferCurrentPage - 1) * TRANSFER_PAGE_SIZE, transferCurrentPage * TRANSFER_PAGE_SIZE);
 
       let target = selectedTransferAppNo ? PATENT_BY_APP.get(selectedTransferAppNo) : null;
-      const expectedBucket = mode === "PUBLIC_DOMAIN" ? "PUBLIC_DOMAIN_ONLY" : mode;
-      if (!target || (isAllMode ? (list.length > 0 && !list.includes(target)) : (getExploitationBucketKey(target) !== expectedBucket))) {
+      if (!target || !list.includes(target)) {
         target = slice[0] || null;
         selectedTransferAppNo = target ? target.application_no : "";
       }
@@ -8385,6 +9984,7 @@ button.exploit-pill:hover {
       document.getElementById("transferDirectoryList").innerHTML = slice.map(p => {
         const active = p.application_no === selectedTransferAppNo;
         const ex = getExploitationPresentation(p);
+        const prof = resolvePatentMarketProfile(p);
         return `
           <button type="button" onclick="selectedTransferAppNo='${escapeHtmlAttr(p.application_no)}'; renderTransferShowcase();"
             style="text-align:left; padding:12px; border-radius:9px; border:1px solid ${active ? 'var(--brand)' : 'var(--border-subtle)'}; background:${active ? 'var(--brand-soft)' : 'var(--bg-canvas)'}; transition:all 140ms ease;">
@@ -8392,7 +9992,8 @@ button.exploit-pill:hover {
               <span class="mono" style="font-weight:600; color:var(--brand-text);">${p.grant_no ? ('Bằng #' + escapeHtmlAttr(p.grant_no)) : escapeHtmlAttr(p.application_no)}</span>
               <span class="exploit-pill ${ex.cls}"><span class="exploit-dot"></span><span>${escapeHtmlAttr(ex.shortLabel)}</span></span>
             </div>
-            <div style="font-weight:600; font-size:13.5px; line-height:1.38;">${escapeHtmlAttr(formatReadablePatentTitle(p.title_vi))}</div>
+            <div style="font-weight:600; font-size:13.5px; line-height:1.38; margin-bottom:5px;">${escapeHtmlAttr(formatReadablePatentTitle(p.title_vi))}</div>
+            <div style="font-size:11.5px; color:var(--text-tertiary);">${escapeHtmlAttr(prof.sector)}</div>
           </button>
         `;
       }).join("");
@@ -8400,65 +10001,13 @@ button.exploit-pill:hover {
       document.getElementById("transferPaginationWrap").innerHTML =
         buildPaginationControlsHtml(transferCurrentPage, list.length, TRANSFER_PAGE_SIZE, "setTransferPage");
 
+      const readerEl = document.getElementById("transferArticleReader");
+      if (!readerEl) return;
       if (!target) {
-        document.getElementById("transferArticleReader").innerHTML = `<div class="advisory-box">Chưa có văn bằng thuộc nhóm trạng thái khai thác vừa chọn.</div>`;
+        readerEl.innerHTML = `<div class="advisory-box">Không tìm thấy công nghệ phù hợp với bộ lọc hoặc từ khóa vừa nhập. Hãy thử xóa từ khóa hoặc chuyển ngành sang "Tất cả ngành kinh doanh".</div>`;
         return;
       }
-      ensureDossierDetailFields(target);
-      const secs = target.specification_sections || {};
-      const st = getStatusPresentation(target);
-      const ex = getExploitationPresentation(target);
-      const sig = evaluateUserExploitationSignals(target);
-
-      document.getElementById("transferArticleReader").innerHTML = `
-        <div class="badge-cluster">
-          <span class="status-pill ${st.cls}">${st.label}</span>
-          <span class="exploit-pill ${ex.cls}"><span class="exploit-dot"></span><span>${escapeHtmlAttr(ex.shortLabel)}</span></span>
-          <span class="id-tag">Xác thực tín hiệu: ${sig.score}%</span>
-        </div>
-        <h3>${escapeHtmlAttr(formatReadablePatentTitle(target.title_vi))}</h3>
-        <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:18px;">
-          Đơn vị nắm giữ: <strong>${escapeHtmlAttr(target.applicant_name)}</strong> • Số hiệu: <span class="mono">${escapeHtmlAttr(target.grant_no ? ('Bằng #' + target.grant_no + ' / ' + target.application_no) : target.application_no)}</span>
-        </div>
-
-        <p style="font-size:15px; line-height:1.68;">${escapeHtmlAttr(getDossierDisplayAbstract(target))}</p>
-
-        <div class="editorial-grid">
-          <div class="editorial-callout">
-            <div style="font-size:12px; font-weight:700; color:var(--text-tertiary); text-transform:uppercase; margin-bottom:4px;">Thực trạng khai thác văn bằng</div>
-            <div style="font-size:14px; font-weight:700; margin-bottom:4px;">${escapeHtmlAttr(ex.shortLabel)}</div>
-            <div style="font-size:13px; color:var(--text-secondary);">${escapeHtmlAttr(target.commercialization_note || ex.detailDesc)}</div>
-          </div>
-          <div class="editorial-callout">
-            <div style="font-size:12px; font-weight:700; color:var(--text-tertiary); text-transform:uppercase; margin-bottom:4px;">Lĩnh vực &amp; Hiệu quả ứng dụng</div>
-            <div style="font-size:14px; font-weight:600; margin-bottom:4px;">${escapeHtmlAttr(secs.technical_field || target.industry_sector_vi || "Công nghệ công nghiệp")}</div>
-            <div style="font-size:13px; color:var(--text-secondary);">${escapeHtmlAttr(secs.technical_effect || sig.tier1Text)}</div>
-          </div>
-        </div>
-
-        <div class="editorial-callout" style="margin-bottom:20px;">
-          <div style="font-size:12px; font-weight:700; color:var(--brand-text); text-transform:uppercase; margin-bottom:4px;">Khuyến nghị Khai thác &amp; Hợp tác Doanh nghiệp</div>
-          <div style="font-size:14px; color:var(--text-secondary);">
-            ${target.fto_status === 'PUBLIC_DOMAIN'
-              ? 'Giải pháp này đã thuộc phạm vi công cộng tại Việt Nam. Bộ phận R&D có thể tải bản mô tả kỹ thuật để nghiên cứu áp dụng trực tiếp vào dây chuyền sản xuất.'
-              : 'Doanh nghiệp quan tâm nhận chuyển giao công nghệ (Li-xăng), hợp tác sản xuất hoặc cập nhật thực trạng thương mại hóa có thể mở ngăn Hồ sơ Khai thác chi tiết bên dưới.'}
-          </div>
-        </div>
-
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          ${hasVerifiedNoipPdf(target) ? `
-            <button type="button" class="btn-primary" onclick="openDirectNoipPdfModal('${escapeHtmlAttr(target.application_no)}')">
-              📄 Đọc Bản mô tả PDF gốc Cục SHTT
-            </button>
-          ` : ""}
-          <button type="button" class="btn-soft" onclick="openDossierDrawer('${escapeHtmlAttr(target.application_no)}', 'overview')">
-            ✎ Hồ sơ &amp; Cập nhật khai thác
-          </button>
-          <button type="button" class="btn-secondary" onclick="openDossierDrawer('${escapeHtmlAttr(target.application_no)}', 'claims')">
-            Xem Yêu cầu bảo hộ (Claims)
-          </button>
-        </div>
-      `;
+      readerEl.innerHTML = buildTechTransferBriefHtml(target, "transfer");
     }
 
     // =========================================================================
