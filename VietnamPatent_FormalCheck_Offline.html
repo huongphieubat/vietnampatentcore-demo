@@ -5384,10 +5384,31 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
       var seenMatches = [];
       if (!text) return { refs: refs, refMatches: seenMatches };
 
-      // Pattern 1: "từ điểm X đến (điểm) Y"
-      var reRange = /(?:theo\s+(?:bất\s+kỳ\s+(?:trong\s+số\s+)?(?:các\s+)?)?)?(?:từ\s+)?điểm\s+(\d+)\s+(?:đến|tới)\s+(?:điểm\s+)?(\d+)/gi;
+      // Helper quantifier covering Vietnamese claim dependency phrasings:
+      // - "theo điểm 1" / "theo điểm 1 hoặc 2" / "theo điểm 1, 2 và 3"
+      // - "theo điểm bất kỳ trong (số) các điểm từ 1 đến 3"
+      // - "theo một điểm bất kỳ (nào) trong (số) các điểm (từ) 1 đến 3"
+      // - "theo bất kỳ điểm nào trong (số) các điểm (từ) 1 đến 3"
+      // - "theo một trong (số) các/hai/ba/những điểm (từ) 1 đến 3"
+      // - "theo (các) điểm (bất kỳ) từ 1 đến 3"
+      // - "như (đã/được) nêu/quy định/xác định/mô tả ở/tại/trong ..."
+      var LEAD = "(?:theo|của|như\\s+(?:đã\\s+|được\\s+)?(?:nêu|quy\\s+định|xác\\s+định|mô\\s+tả)\\s+(?:ở|tại|trong))";
+      var QUANT = "(?:(?:một\\s+)?(?:điểm|yêu\\s+cầu)\\s+bất\\s+kỳ(?:\\s+nào)?\\s+(?:trong\\s+(?:số\\s+)?)?(?:các\\s+|những\\s+)?|"
+        + "(?:một\\s+)?bất\\s+kỳ\\s+(?:(?:điểm|yêu\\s+cầu)\\s+nào\\s+)?(?:trong\\s+(?:số\\s+)?)?(?:các\\s+|những\\s+)?|"
+        + "một\\s+trong\\s+(?:số\\s+)?(?:các\\s+|những\\s+|hai\\s+|ba\\s+)?|"
+        + "(?:các\\s+|những\\s+)?)";
+
+      // Pattern 1: explicit range "(lead) (quant) (từ) điểm X đến/tới (điểm) Y" OR "(lead) (quant) điểm từ X đến/tới Y"
+      var reRange = new RegExp(
+        "(?:" + LEAD + "\\s+" + QUANT + ")?"
+        + "(?:(?:từ\\s+)?(?:điểm|yêu\\s+cầu)(?:\\s+bất\\s+kỳ(?:\\s+nào)?)?\\s+(?:từ\\s+)?|(?:từ\\s+))"
+        + "(\\d+)\\s*(?:đến|tới|-|–)\\s*(?:(?:điểm|yêu\\s+cầu)\\s+)?(\\d+)",
+        "gi"
+      );
       var m;
       while ((m = reRange.exec(text)) !== null) {
+        // Require the match to contain "điểm" or "yêu cầu" so bare "từ 1 đến 3" outside claim ref is not matched
+        if (!/(?:điểm|yêu\s+cầu)/i.test(m[0])) continue;
         var a = parseInt(m[1], 10);
         var b = parseInt(m[2], 10);
         seenMatches.push({ start: m.index, end: m.index + m[0].length, text: m[0], nums: [a, b], isRange: true });
@@ -5401,16 +5422,21 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
         }
       }
 
-      // Pattern 2: "theo điểm X", "theo điểm X hoặc điểm Y", "theo điểm X, Y và Z", "như nêu ở điểm X"
-      var reRef = /(?:theo|của|như\s+(?:đã\s+|được\s+)?(?:nêu|quy\s+định|xác\s+định)\s+(?:ở|tại|trong))\s+(?:bất\s+kỳ\s+(?:điểm\s+nào\s+)?(?:trong\s+số\s+)?(?:các\s+)?)?(?:điểm|yêu\s+cầu)\s+(\d+(?:\s*(?:,|hoặc|và|đến|tới|-|–)\s*(?:điểm\s+)?\d+)*)/gi;
+      // Pattern 2: single or enumerated claims "(lead) (quant) điểm/yêu cầu (bất kỳ) (từ) X (, Y hoặc/và Z)"
+      var reRef = new RegExp(
+        LEAD + "\\s+" + QUANT
+        + "(?:điểm|yêu\\s+cầu)(?:\\s+bất\\s+kỳ(?:\\s+nào)?)?\\s+(?:từ\\s+)?"
+        + "(\\d+(?:\\s*(?:,|hoặc|và|đến|tới|-|–)\\s*(?:(?:điểm|yêu\\s+cầu)\\s+)?\\d+)*)",
+        "gi"
+      );
       while ((m = reRef.exec(text)) !== null) {
         if (isInsideRanges(m.index, m.index + m[0].length, seenMatches)) continue;
         var listStr = m[1];
         // Handle ranges inside listStr like "1 đến 3"
-        var rangeParts = listStr.match(/(\d+)\s*(?:đến|tới|-|–)\s*(?:điểm\s+)?(\d+)/g) || [];
+        var rangeParts = listStr.match(/(\d+)\s*(?:đến|tới|-|–)\s*(?:(?:điểm|yêu\s+cầu)\s+)?(\d+)/gi) || [];
         var numsFound = [];
         for (var rp = 0; rp < rangeParts.length; rp++) {
-          var rm = /(\d+)\s*(?:đến|tới|-|–)\s*(?:điểm\s+)?(\d+)/.exec(rangeParts[rp]);
+          var rm = /(\d+)\s*(?:đến|tới|-|–)\s*(?:(?:điểm|yêu\s+cầu)\s+)?(\d+)/i.exec(rangeParts[rp]);
           if (rm) {
             var rA = parseInt(rm[1], 10);
             var rB = parseInt(rm[2], 10);
@@ -5421,7 +5447,7 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
             }
           }
         }
-        var strippedList = listStr.replace(/\d+\s*(?:đến|tới|-|–)\s*(?:điểm\s+)?\d+/g, "");
+        var strippedList = listStr.replace(/\d+\s*(?:đến|tới|-|–)\s*(?:(?:điểm|yêu\s+cầu)\s+)?\d+/gi, "");
         var singleNums = strippedList.match(/\d+/g) || [];
         for (var sn = 0; sn < singleNums.length; sn++) {
           numsFound.push(parseInt(singleNums[sn], 10));
@@ -5432,18 +5458,48 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
         seenMatches.push({ start: m.index, end: m.index + m[0].length, text: m[0], nums: numsFound });
       }
 
+      // Sort matches by start position so refMatches[0] is always the earliest reference in the claim
+      seenMatches.sort(function (x, y) { return x.start - y.start; });
       return { refs: refs, refMatches: seenMatches };
     }
 
-    function isCrossCategoryAvoidanceClaim(claimBody, refMatchStart) {
+    function detectClaimCategory(claimBody) {
+      var head = collapseWs(claimBody || "").slice(0, 60).toLowerCase();
+      if (/^(?:phương\s+pháp|quy\s+trình|cách\s+thức|quá\s+trình)\b/.test(head)) return "process";
+      if (/^(?:việc\s+sử\s+dụng|sử\s+dụng|ứng\s+dụng)\b/.test(head)) return "use";
+      if (/^(?:dược\s+phẩm|chế\s+phẩm|hỗn\s+hợp|thành\s+phần|sản\s+phẩm|bộ\s+kit|tổ\s+hợp\s+chất|dung\s+dịch|vắc[\s-]?xin)\b/.test(head)) return "composition";
+      if (/^(?:hợp\s+chất|chất|vật\s+liệu|kháng\s+thể|tế\s+bào|axit\s+nucleic|protein|peptit|polime|polymer|hợp\s+kim)\b/.test(head)) return "compound";
+      if (/^(?:hệ\s+thống|thiết\s+bị|máy|dụng\s+cụ|cơ\s+cấu|bộ\s+phận|mô[\s-]?đun|module|bộ|phương\s+tiện|vật\s+mang|chương\s+trình|phần\s+mềm|tín\s+hiệu|mạch|cảm\s+biến|kết\s+cấu|cấu\s+trúc|tổ\s+hợp)\b/.test(head)) return "apparatus";
+      return null;
+    }
+
+    function isCrossCategoryAvoidanceClaim(claimBody, refMatchStart, refClaimBody) {
       // Examples of valid cross-category avoidance-of-repetition independent claims:
       // "Dược phẩm chứa hợp chất theo điểm 1..."
       // "Phương pháp sản xuất môđun theo điểm 1..."
       // "Thiết bị thực hiện quy trình theo điểm 1..."
+      // "Hệ thống xử lý ảnh bao gồm ... thực hiện quy trình theo điểm bất kỳ trong các điểm từ 1 đến 8."
       // "Sử dụng hợp chất theo điểm 1..."
-      // Note: must have a connecting action/composition verb between opening object and "theo điểm X"
       var preamble = claimBody.slice(0, refMatchStart).toLowerCase();
-      return /\b(?:chứa|bao\s+gồm|sử\s+dụng|thực\s+hiện|sản\s+xuất|chế\s+tạo|điều\s+chế|tạo\s+ra|lắp\s+đặt|gắn\s+với|kết\s+hợp\s+với)\b/i.test(preamble);
+      var hasVerb = /\b(?:chứa|bao\s+gồm|sử\s+dụng|thực\s+hiện|thực\s+thi|sản\s+xuất|chế\s+tạo|điều\s+chế|tạo\s+ra|lắp\s+đặt|gắn\s+với|kết\s+hợp\s+với|lưu\s+trữ)\b/i.test(preamble);
+      var curCat = detectClaimCategory(claimBody);
+      var refCat = refClaimBody ? detectClaimCategory(refClaimBody) : null;
+      if (curCat && refCat) {
+        if (curCat !== refCat) {
+          // Clearly different statutory/object category referring to earlier claim (e.g. Hệ thống -> Quy trình)
+          return true;
+        }
+        // Same category: guard against dependent claims whose title contains "sử dụng"/"bao gồm"
+        // (e.g. Claim 1 "Phương pháp sử dụng năng lượng...", Claim 2 "Phương pháp sử dụng năng lượng... theo điểm 1")
+        if (refClaimBody) {
+          var curOpening = collapseWs(claimBody).toLowerCase().split(" ").slice(0, 3).join(" ");
+          var refOpening = collapseWs(refClaimBody).toLowerCase().split(" ").slice(0, 3).join(" ");
+          if (curOpening && curOpening === refOpening) {
+            return false;
+          }
+        }
+      }
+      return hasVerb;
     }
 
     function extractClaims(docModel, secInfo) {
@@ -5523,6 +5579,12 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
         }
       }
 
+      // Build lookup map by claim number for cross-category comparison
+      var claimsByNum = Object.create(null);
+      for (var cm = 0; cm < claims.length; cm++) {
+        claimsByNum[claims[cm].number] = claims[cm];
+      }
+
       // Classify independent vs dependent
       for (var c = 0; c < claims.length; c++) {
         var cl = claims[c];
@@ -5533,11 +5595,17 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
           cl.isDependent = false;
         } else {
           var firstRef = parsed.refMatches[0];
+          var firstRefNum = cl.refs.length > 0 ? cl.refs[0].num : null;
+          var refClaimObj = firstRefNum !== null ? claimsByNum[firstRefNum] : null;
           // Check if it's a standard dependent claim (reference appears early in preamble before "khác biệt ở chỗ"/"đặc trưng ở chỗ")
           var beforeRef = cl.fullBodyText.slice(0, firstRef.start);
           var hasTransitionBeforeRef = /(?:khác\s+biệt\s+ở\s+chỗ|đặc\s+trưng\s+ở\s+chỗ)/i.test(beforeRef);
-          var isAvoidance = !hasTransitionBeforeRef && isCrossCategoryAvoidanceClaim(cl.fullBodyText, firstRef.start);
-          if (isAvoidance && firstRef.start < 180) {
+          var isAvoidance = !hasTransitionBeforeRef && isCrossCategoryAvoidanceClaim(
+            cl.fullBodyText,
+            firstRef.start,
+            refClaimObj ? refClaimObj.fullBodyText : null
+          );
+          if (isAvoidance && firstRef.start < 400) {
             cl.isDependent = false;
             cl.isCrossCategoryIndependent = true;
           } else if (beforeRef.length <= 160 && !hasTransitionBeforeRef) {
@@ -5616,9 +5684,9 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
       return dedup;
     }
 
-    var UNIT_AFTER_NUM_RE = /^\s*(?:mm|cm|dm|m|km|µm|μm|nm|pm|mg|g|kg|tấn|ml|mL|l|L|lít|%|°C|°F|K|V|mV|kV|A|mA|W|mW|kW|MW|Hz|kHz|MHz|GHz|Pa|kPa|MPa|GPa|bar|mbar|atm|psi|s|ms|µs|phút|giờ|ngày|tháng|năm|lần|vòng|rpm|mol|mmol|M|mM|µM|pH|dB|Ω|ohm|N|kN|J|kJ|cal|kcal|inch|inches|ft|foot|feet|lb|lbs|pound|gallon|oz|yard|px|pt)\b/i;
+    var UNIT_AFTER_NUM_RE = /^\s*(?:(?:%|°C|°F|°|Ω|m²|m³|cm²|cm³|mm²|mm³|km²)(?=$|[\s,.;:)\/–-])|(?:mm|cm|dm|m|km|µm|μm|nm|pm|m2|m3|cm2|mm2|km2|ha|mg|g|kg|tấn|ml|mL|l|L|lít|K|V|mV|kV|A|mA|W|mW|kW|MW|Hz|kHz|MHz|GHz|Pa|kPa|MPa|GPa|bar|mbar|atm|psi|s|ms|µs|phút|giờ|ngày|tháng|năm|lần|vòng|rpm|mol|mmol|M|mM|µM|pH|dB|ohm|N|kN|J|kJ|cal|kcal|inch|inches|ft|foot|feet|lb|lbs|pound|gallon|oz|yard|px|pt|KB|MB|GB|TB|bit|bits|byte|bytes|pixel|pixels|điểm\s+ảnh|ô\s+ảnh|ảnh|hàng|cột)(?=$|[^\p{L}\p{N}]))/iu;
 
-    var PREFIX_NON_REF_RE = /\b(?:hình|h\.|fig\.|bảng|công\s+thức|điểm|ví\s+dụ|mẫu|bước|giai\s+đoạn|phần|mục|chương|điều|khoản|năm|tháng|ngày|từ|đến|tới|khoảng|xấp\s+xỉ|cỡ|bằng|là|gồm|có|chứa|ít\s+nhất|nhiều\s+nhất|tối\s+đa|tối\s+thiểu|trên|dưới|lớn\s+hơn|nhỏ\s+hơn|cao\s+hơn|thấp\s+hơn|với|tỷ\s+lệ|tỉ\s+lệ|pH|SEQ\s+ID|IEC|ISO|TCVN|ASTM|EN|DIN|JIS|US|WO|EP|JP|CN|KR|VN|số|mã)\s*$/i;
+    var PREFIX_NON_REF_RE = /\b(?:hình|h\.|fig\.|bảng|công\s+thức|điểm|ví\s+dụ|mẫu|bước|giai\s+đoạn|phần|mục|chương|điều|khoản|năm|tháng|ngày|từ|đến|tới|khoảng|xấp\s+xỉ|cỡ|bằng|là|gồm|có|chứa|ít\s+nhất|nhiều\s+nhất|tối\s+đa|tối\s+thiểu|(?<!bên\s|phía\s)trên|(?<!bên\s|phía\s)dưới|lớn\s+hơn|nhỏ\s+hơn|cao\s+hơn|thấp\s+hơn|với|tỷ\s+lệ|tỉ\s+lệ|pH|SEQ\s+ID|IEC|ISO|TCVN|ASTM|EN|DIN|JIS|US|WO|EP|JP|CN|KR|VN|số|mã)\s*$/i;
 
     var DETERMINER_WORDS = {
       "các": true, "những": true, "một": true, "mỗi": true, "hai": true, "ba": true, "bốn": true, "năm": true,
@@ -6785,6 +6853,8 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
 
           if (PREFIX_NON_REF_RE.test(beforeSlice)) continue;
           if (UNIT_AFTER_NUM_RE.test(afterSlice)) continue;
+          if (/^[.,]\d/.test(afterSlice) || /\d[.,]$/.test(beforeSlice)) continue; // decimal like 0,5 or 11,7% or 853,1
+          if (/^\s*[<>=≤≥±×÷%]/.test(afterSlice) || /[<>=≤≥±×÷]\s*$/.test(beforeSlice)) continue; // math operand
           if (/^\s*[-–~]\s*\d/.test(afterSlice)) continue; // numeric range like 10-20
           if (/^\d+\s*[-–~]\s*$/.test(beforeSlice)) continue;
           if (numVal >= 1900 && numVal <= 2100) continue; // year
@@ -7224,13 +7294,24 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
           }
 
           // --- Collect parenthesized claim refs (for VN-REF-01) & check bare refs (VN-CLM-07) ---
-          var reParenClm = /\(\s*(\d{1,3}[a-z]?)\s*\)/g;
-          var pcm;
-          while ((pcm = reParenClm.exec(body)) !== null) {
-            var cNum = pcm[1];
-            var cNumVal = parseInt(cNum, 10);
-            if (cNumVal >= 1900 && cNumVal <= 2100) continue;
-            claimRefNums[cNum] = { paragraphIndex: cl.firstParagraphIndex, start: cl.prefixLen + pcm.index, end: cl.prefixLen + pcm.index + pcm[0].length, text: pcm[0], body: body };
+          var parenRanges = [];
+          var reParenGroup = /\(([^()]{1,80})\)/g;
+          var pgm;
+          while ((pgm = reParenGroup.exec(body)) !== null) {
+            parenRanges.push({ start: pgm.index, end: pgm.index + pgm[0].length });
+            var innerStr = pgm[1];
+            // Only extract reference numerals when the parenthetical contains numerals/separators
+            // (e.g. "(210)", "(220, 230, 240; 300)", "(10a, 10b)") and is NOT a formula/step label
+            if (/^\s*\d{1,3}[a-z]?(?:\s*[,;–-]\s*\d{1,3}[a-z]?)*\s*$/.test(innerStr)) {
+              var reNumInParen = /\d{1,3}[a-z]?/g;
+              var nmIn;
+              while ((nmIn = reNumInParen.exec(innerStr)) !== null) {
+                var cNum = nmIn[0];
+                var cNumVal = parseInt(cNum, 10);
+                if (cNumVal >= 1900 && cNumVal <= 2100) continue;
+                claimRefNums[cNum] = { paragraphIndex: cl.firstParagraphIndex, start: cl.prefixLen + pgm.index, end: cl.prefixLen + pgm.index + pgm[0].length, text: pgm[0], body: body };
+              }
+            }
           }
 
           if (Object.keys(descRefNums).length > 0) {
@@ -7241,7 +7322,8 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
               if (!descRefNums[bNum]) continue;
               var bStart = bcm.index + bcm[1].length;
               var bEnd = bStart + bNum.length;
-              // Ensure NOT inside parentheses (...)
+              // Ensure NOT inside any parentheses (...) including multi-numeral lists like (220, 230, 240; 300)
+              if (isInsideRanges(bStart, bEnd, parenRanges)) continue;
               var prevNonWs = body.slice(0, bStart).trimEnd();
               var nextNonWs = body.slice(bEnd).trimStart();
               if (prevNonWs.endsWith("(") && nextNonWs.startsWith(")")) continue;
@@ -7249,6 +7331,8 @@ window.VN_PATENT_FORMAL_RULES = {"schema_version":"1.0.0","ruleset_version":"VN-
               var bAfter = body.slice(bEnd, Math.min(body.length, bEnd + 25));
               if (PREFIX_NON_REF_RE.test(bBefore)) continue;
               if (UNIT_AFTER_NUM_RE.test(bAfter)) continue;
+              if (/^[.,]\d/.test(bAfter) || /\d[.,]$/.test(bBefore)) continue; // decimal like 0,5
+              if (/^\s*[<>=≤≥±×÷%]/.test(bAfter) || /[<>=≤≥±×÷]\s*$/.test(bBefore)) continue; // math inequality/formula
               if (isInsideRanges(bStart, bEnd, cl.refMatches)) continue;
               addFinding("VN-CLM-07", {
                 doc_role: "main",
