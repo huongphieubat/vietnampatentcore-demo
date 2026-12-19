@@ -23,22 +23,22 @@
     {
       "file": "shard_2.json",
       "count": 23633,
-      "bytes": 14486605
+      "bytes": 14470757
     },
     {
       "file": "shard_3.json",
       "count": 23633,
-      "bytes": 6590400
+      "bytes": 6614819
     },
     {
       "file": "shard_4.json",
       "count": 23633,
-      "bytes": 13656524
+      "bytes": 13661213
     },
     {
       "file": "shard_5.json",
       "count": 23633,
-      "bytes": 10884496
+      "bytes": 10886976
     }
   ]
 }
